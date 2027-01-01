@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>F20 120i N13 huolto-opas</title>
+<meta name="claude:search" content="Suomenkielinen 3D-huolto-opas BMW 120i F20 -autolle (N13B16). Studiotyylistä autoa pyöritetään, konepelti avataan tai näytetään röntgenkuvana ja osia klikataan huoltotietojen näkemiseksi.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g:rgba(24,29,37,.72);--l:rgba(190,215,245,.14);--t:#edf2f8;--m:#8f9db0;--b:#2f81e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body,#root{height:100%;margin:0}
+body{background:#0c1016;color:var(--t);font:14px/1.55 'Space Grotesk',system-ui,sans-serif}
+.app{height:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#2a3444,#0c1016 72%)}
+.view{position:absolute;inset:0}.view canvas{display:block;touch-action:none}
+.glass{position:absolute;background:var(--g);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--l);border-radius:12px}
+header{left:10px;right:10px;top:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+h1{font-size:16px;font-weight:700;margin:0}h1 small{font:400 12px 'JetBrains Mono',monospace;color:var(--m);margin-left:8px}
+.row{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+button{font:500 13px 'Space Grotesk',system-ui,sans-serif;color:var(--t);background:none;border:1px solid transparent;border-radius:8px;padding:7px 11px;white-space:nowrap;cursor:pointer}
+button:hover{border-color:var(--l)}button.on{background:var(--b)}button:focus-visible{outline:2px solid #8cc4ff}
+nav{left:10px;right:10px;bottom:10px;padding:6px}
+aside{right:10px;top:76px;bottom:72px;width:312px;overflow:auto;padding:22px}
+aside h2{font-size:22px;line-height:1.2;margin:0 36px 8px 0}
+section{border-top:1px solid var(--l);padding:14px 0 2px;margin-top:14px}h3{font-size:12px;font-weight:500;color:#8cc4ff;margin:0 0 6px}
+section p{margin:0 0 8px}.mono{font:400 12.5px/1.7 'JetBrains Mono',monospace}
+.x{position:absolute;right:10px;top:14px}.sub{color:var(--m);margin:0}.warn{color:#e9c27a;font-size:12.5px}
+.tag{position:absolute;left:0;top:0;display:none;pointer-events:none}
+.tag i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(47,129,232,.6)}
+.tag i:after{content:"";position:absolute;left:5px;bottom:5px;width:1px;height:42px;background:#8cc4ff}
+.tag span{position:absolute;bottom:42px;left:0;white-space:nowrap;background:var(--g);border:1px solid var(--l);border-radius:6px;padding:4px 9px;font-size:12px}
+@media(max-width:760px){aside{left:10px;right:10px;width:auto;top:auto;bottom:68px;max-height:44%;padding:16px}h1 small{display:none}}
+.gal{position:absolute;inset:0;z-index:10;background:#0c1016;overflow:auto;padding:0 12px 24px}
+.bar{position:sticky;top:0;z-index:2;background:#0c1016;padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar h2{font-size:18px;margin:0 auto 0 0}
+.gal button,.gal a,.gal label,.pop button{border:1px solid var(--l);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--t);text-decoration:none;cursor:pointer}.gal button.on{background:var(--b)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.card h3{font-size:14px;color:var(--t);margin:0 0 6px}
+.acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.shot{position:relative;display:inline-block;max-width:100%;cursor:zoom-in;line-height:0}.card .shot{display:block}.shot img{max-width:100%;border-radius:10px}.card img{width:100%}
+.gal button.dot{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;padding:0;border-radius:50%;line-height:22px;font:500 11px 'JetBrains Mono',monospace;background:rgba(15,25,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.75)}
+.gal button.dot.on{background:var(--b)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(6,9,13,.97);overflow:auto;padding:12px;text-align:center}.lb .shot{cursor:default}.lb.edit .shot{cursor:crosshair}.lb .shot img{max-height:70vh}.lb .acts{justify-content:center;margin:0 0 10px}
+.pop{position:fixed;z-index:30;left:10px;right:10px;bottom:12px;max-width:380px;max-height:45%;overflow:auto;margin:auto;padding:14px;background:#182030}.pop p{margin:4px 0}
+.drawer img{display:block;width:100%;border-radius:8px;cursor:zoom-in}.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:3/2;border:1px dashed var(--l);border-radius:8px;color:var(--m)}.ph small{font:10px 'JetBrains Mono',monospace}
+.car{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}.links{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.links a{color:var(--t);border:1px solid var(--l);border-radius:8px;padding:6px 10px;text-decoration:none;font-size:13px}
+.links input{flex:1;min-width:0;background:#0c1016;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:7px;font:13px 'JetBrains Mono',monospace}
+.drawer:has(.lb){backdrop-filter:none;-webkit-backdrop-filter:none}
+.frame{overflow:auto;max-height:72vh;margin:10px 0}.lb img.zoom{width:220%;max-width:none;max-height:none;cursor:zoom-out}
+.tt{position:fixed;display:none;pointer-events:none;z-index:5;padding:4px 9px;border-radius:6px;background:#182030;border:1px solid var(--l);font-size:12px}
+.part img{width:100%;border-radius:10px;background:#1a212c}.part p{margin:5px 0}
+.row{min-width:0;flex-wrap:nowrap;touch-action:pan-x;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;cursor:grab;user-select:none;-webkit-user-select:none}.row>button{flex:0 0 auto;touch-action:pan-x}
+aside,.gal,.lb,.pop{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.frame{touch-action:pan-x pan-y}.drawer .ph,.drawer img:not(.zoom){touch-action:pan-y}
+header .row,.bar{flex-wrap:wrap;overflow:visible}header .row>button{flex:1 1 auto}
+.bar h2{flex:1 1 100%}.bar>button{flex:1 1 auto;min-height:44px}
+nav select{display:none;width:100%;min-height:46px;background:#182030;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:0 10px;font:500 15px 'Space Grotesk',sans-serif}
+.jump{position:fixed;right:6px;top:45%;z-index:40;display:none;flex-direction:column;gap:8px}.jump button{width:46px;height:46px;background:#2f81e8;border-radius:50%;font-size:18px}
+@media(max-width:760px){nav .row{display:none}nav select{display:block}aside{max-height:55%}.grid{grid-template-columns:1fr}.gal{padding-right:58px}}
+.guide{max-width:620px}.guide select{width:100%;min-height:48px;background:#182030;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:0 10px;font:500 15px 'Space Grotesk',sans-serif}
+.gal label.step{display:flex;gap:12px;margin:8px 0;padding:12px;font-size:15px}.step input{width:22px;height:22px;flex:0 0 auto}
+table{width:100%;border-collapse:collapse}td{border-top:1px solid var(--l);padding:9px 6px;vertical-align:top}
+header .menu{flex:1 1 100%;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.menu button{border-color:var(--l);min-height:44px;white-space:normal}
+aside{top:140px}
+.guide input[type=search]{width:100%;min-height:48px;background:#182030;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:0 12px;font:16px 'Space Grotesk',sans-serif}
+.gal button.hit{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;font-size:15px}.hit small{display:block;color:#8cc4ff}
+@media(max-width:760px){header .menu{grid-template-columns:repeat(3,1fr)}aside{top:auto}header button{padding:5px 8px}}
+.lb.work{text-align:left;padding:14px 62px 20px 14px}.work>button{border:1px solid var(--l)}.work h3{font-size:18px;color:var(--t);margin:14px 0 0}.work progress{width:100%;height:10px}
+.stepbig{font-size:26px;line-height:1.35;font-weight:500;margin:22px 0}
+button.big{display:block;width:100%;min-height:64px;margin:10px 0;font-size:19px;border:1px solid var(--l)}button.big.on{background:var(--b)}button.big:disabled{opacity:.35}
+.card.light{border-left:4px solid;padding-left:12px}.badge{display:inline-block;padding:3px 10px;border-radius:6px;color:#0c1016;font-weight:700;margin-bottom:6px}
+.gal label.field{display:block;border:0;padding:0;margin:12px 0}.field input,.field textarea{display:block;width:100%;margin-top:4px;min-height:46px;background:#182030;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:10px;font:16px 'Space Grotesk',sans-serif}
+header .menu{grid-template-columns:repeat(4,1fr)!important}.menu button{font-size:12px;padding:4px}
+header{z-index:6}header .menu{display:none}header .menu.open{display:grid;grid-template-columns:repeat(2,1fr)!important}
+header .menu button{font-size:15px;min-height:50px}header .row>button{padding:8px 6px}
+@media(min-width:761px){aside{top:76px}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c1016">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<div id="root">Ladataan 3D-mallia… (vaatii verkkoyhteyden)</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // shim.js
+  var require_shim = __commonJS({
+    "shim.js"(exports, module) {
+      module.exports = window.React;
+    }
+  });
+
+  // ../../mnt/user-data/outputs/src/data/f20N13Parts.ts
+  var p = (key, name, engine, where, covers, identify, query, service) => ({
+    name,
+    engine,
+    where,
+    covers,
+    identify,
+    query,
+    oem: "",
+    service,
+    images: [
+      { src: `parts/f20-n13/${key}-1.jpg`, caption: "Yleiskuva: sijainti konehuoneessa" },
+      { src: `parts/f20-n13/${key}-2.jpg`, caption: "Lähikuva osasta" },
+      { src: `parts/f20-n13/${key}-3.jpg`, caption: "Liittimet ja kiinnikkeet" }
+    ]
+  });
+  var PARTS = {
+    valve: p("valve", "Venttiilikoppa", true, "Moottorin päällä.", "Moottorin koristesuoja, tarvittaessa ilmakanavat.", "Leveä musta muovikansi, jossa pultit reunoilla.", "valve cover"),
+    coil: p("coil", "Sytytyspuolat ja tulpat", true, "Venttiilikopan keskilinjalla.", "Moottorin suojakansi.", "Neljä samanlaista puolaa rivissä, kussakin oma liitin.", "ignition coil"),
+    oil: p("oil", "Öljynsuodattimen kotelo", true, "Moottorin kyljessä.", "Tarvittaessa suojakansi tai imukanava.", "Pyöreä kierrekansi, jossa iso kuusiokanta.", "oil filter housing"),
+    turbo: p("turbo", "Turboahdin", true, "Pakosarjan puolella, alhaalla.", "Lämpösuojat, tarvittaessa alasuoja.", "Metallinen simpukkakotelo, johon liittyy paksut putket.", "turbocharger"),
+    pump: p("pump", "Vesipumppu ja termostaatti", true, "Pumppu hihnapyörästön luona, termostaatti kannen päädyssä.", "Alasuoja, oikean etupyörän sisälokasuoja.", "Jäähdytysletkujen liitoskotelot; pumpulla kitkapyörä.", "water pump thermostat"),
+    chain: p("chain", "Jakoketjun kiristin", true, "Lohkon ketjupäädyssä.", "Riippuu työtavasta: lämpösuojat ja sisälokasuoja.", "Iso kierretulppa lohkossa.", "timing chain tensioner"),
+    hpfp: p(
+      "hpfp",
+      "Korkeapainepumppu",
+      true,
+      "Sylinterikannen päässä, nokka-akselin käyttämä.",
+      "Moottorin suojakansi, tarvittaessa ilmakanava.",
+      "Pieni metallinen pumppu, johon tulee jäykkä polttoaineputki.",
+      "high pressure fuel pump",
+      ["Muutama Torx-pultti (tarkista ISTA).", "Pumppu 1, tiiviste 1, korkeapaineputki.", "Torx-sarja, avoin putkiavain, momenttiavain.", "Paineista tyhjäksi ohjeen mukaan ennen avaamista. Tulenvaara."]
+    ),
+    alternator: p(
+      "alternator",
+      "Laturi",
+      true,
+      "Moottorin etuosassa alhaalla, apulaitehihnalla.",
+      "Alasuoja, tarvittaessa puskuri tai tuuletin.",
+      "Alumiinirunko, jäähdytysraot ja hihnapyörä.",
+      "alternator",
+      ["2–3 kiinnityspulttia (tarkista ISTA).", "Laturi 1, apulaitehihna, sähköliittimet.", "Torx/E-Torx, hihnankiristimen työkalu.", "Irrota akun miinusnapa ensin."]
+    ),
+    sensor: p(
+      "sensor",
+      "MAF/MAP-anturi",
+      true,
+      "Imusarjassa tai imuputkistossa.",
+      "Moottorin suojakansi.",
+      "Pieni muovianturi, sähköliitin ja yksi tai kaksi ruuvia. Anturikokoonpano vaihtelee: varmista VIN:llä.",
+      "MAP sensor",
+      ["1–2 Torx-ruuvia.", "Anturi 1, O-rengas 1.", "Pieni Torx-sarja.", "Älä koske anturielementtiin. Kiristä vain kevyesti."]
+    ),
+    chargepipe: p(
+      "chargepipe",
+      "Charge pipe (ahtoputki)",
+      true,
+      "Turbon, välijäähdyttimen ja imusarjan välissä.",
+      "Alasuoja, tarvittaessa pyöränkaaren sisäsuoja.",
+      "Paksu musta putki pikaliittimillä.",
+      "charge pipe",
+      ["Pikaliittimet tai klemmarit, mahdollisia pidikeruuveja.", "Putki, O-renkaat, pidikeklipsit.", "Litteä ruuvitaltta, klemmarityökalu.", "Tarkista halkeamat ja öljyiset saumat."]
+    ),
+    fbrake: p("fbrake", "Etujarrut", false, "Etupyörien takana.", "Pyörä.", "Satula ja tuuletettu levy.", "front brake disc pads"),
+    rbrake: p("rbrake", "Takajarrut", false, "Takapyörien takana.", "Pyörä.", "Satula, levy ja käsijarrun vaijeri.", "rear brake disc pads"),
+    wheel: p("wheel", "Pyörät ja vanteet", false, "Neljä kulmaa.", "Keskiökuppi tarvittaessa.", "Pulttijako 5×120.", "wheel 5x120"),
+    bumper: p("bumper", "Etupuskuri", false, "Auton nokassa.", "Alasuoja ja sisälokasuojien reunat.", "Maalattu muovikuori ala-aukkoineen.", "front bumper"),
+    lamp: p("lamp", "Ajovalot", false, "Nokan kulmissa.", "Etupuskuri.", "Valotyyppi (halogeeni/xenon/LED) näkyy umpiosta.", "headlight")
+  };
+  var DOES = {
+    "valve": "Sulkee sylinterikannen yläosan: pitää voiteluöljyn sisällä ja lian ulkona. Nokka-akselit ja venttiilit ovat sen alla.",
+    "coil": "Puola nostaa auton 12 V:n jännitteen tuhansiin voltteihin, ja tulppa sytyttää sillä polttoaine-ilmaseoksen sylinterissä. Vika tuntuu yleensä nykimisenä ja epätasaisena käyntinä.",
+    "oil": "Suodatin poistaa moottoriöljystä lian ja metallihiukkaset ennen kuin öljy menee laakereille ja muihin voideltaviin kohtiin.",
+    "turbo": "Pakokaasu pyörittää turbiinia, joka pyörittää samalla akselilla olevaa ahdinta. Se puristaa moottoriin enemmän ilmaa, mistä saadaan lisää tehoa ja vääntöä.",
+    "pump": "Vesipumppu kierrättää jäähdytysnestettä moottorin ja jäähdyttimen välillä. Termostaatti säätää kiertoa, jotta moottori lämpenee nopeasti eikä ylikuumene.",
+    "chain": "Pitää jakoketjun kireällä. Ketju tahdistaa nokka-akselit kampiakseliin, joten löysä ketju voi sotkea venttiilien ajoituksen ja pahimmillaan vaurioittaa moottorin.",
+    "hpfp": "Nostaa polttoaineen paineen korkeaksi, jotta suuttimet voivat ruiskuttaa sen suoraan sylinteriin.",
+    "alternator": "Tuottaa moottorin käydessä sähköä auton laitteille ja lataa akkua.",
+    "sensor": "MAF mittaa imuilman massaa ja MAP imusarjan painetta. Moottorinohjaus säätää niiden tietojen avulla polttoaineen määrää ja ahtopainetta.",
+    "chargepipe": "Johtaa turbon puristaman ilman välijäähdyttimen kautta imusarjaan. Halkeama tai irronnut liitos aiheuttaa tehon puutetta.",
+    "fbrake": "Palat puristavat pyörän mukana pyörivää levyä ja muuttavat liike-energian lämmöksi. Etujarrut tekevät suurimman osan jarrutustyöstä.",
+    "rbrake": "Hidastavat takapyöriä, pitävät auton vakaana jarrutuksessa ja hoitavat myös seisontajarrun.",
+    "wheel": "Kantavat auton ja välittävät vedon, jarrutuksen ja ohjauksen tiehen.",
+    "bumper": "Suojaa nokkaa pienissä törmäyksissä, ohjaa ilmaa jäähdyttimille ja parantaa aerodynamiikkaa.",
+    "lamp": "Valaisevat tien ja tekevät auton näkyväksi muille."
+  };
+  for (const k in DOES) PARTS[k].does = DOES[k];
+
+  // ../../mnt/user-data/outputs/src/components/PartGalleryDrawer.tsx
+  var import_react = __toESM(require_shim());
+  var read = (k) => {
+    try {
+      return localStorage.getItem(k) || "";
+    } catch {
+      return "";
+    }
+  };
+  function PartGalleryDrawer({ id, part, service, onClose, onHighlight }) {
+    const [i, setI] = (0, import_react.useState)(0);
+    const [big, setBig] = (0, import_react.useState)(false);
+    const [zoom, setZoom] = (0, import_react.useState)(false);
+    const [missing, setMissing] = (0, import_react.useState)({});
+    const [oem, setOem] = (0, import_react.useState)(() => read("f20oem:" + id) || part.oem);
+    const [msg, setMsg] = (0, import_react.useState)("");
+    const img = part.images[i];
+    const q = encodeURIComponent(oem ? `BMW ${oem}` : `BMW F20 120i N13 ${part.query}`);
+    const save = (v) => {
+      setOem(v);
+      try {
+        localStorage.setItem("f20oem:" + id, v);
+      } catch {
+      }
+    };
+    const copy = () => navigator.clipboard.writeText(oem).then(() => setMsg("Kopioitu"), () => setMsg("Kopiointi ei onnistunut"));
+    const step = (d) => {
+      setI((i + d + part.images.length) % part.images.length);
+      setZoom(false);
+    };
+    const picture = missing[img.src] ? /* @__PURE__ */ import_react.default.createElement("div", { className: "ph" }, "Ei vielä omaa kuvaa", /* @__PURE__ */ import_react.default.createElement("small", null, img.src)) : /* @__PURE__ */ import_react.default.createElement(
+      "img",
+      {
+        src: img.src,
+        alt: `${part.name}: ${img.caption}`,
+        className: zoom ? "zoom" : "",
+        onClick: () => big ? setZoom(!zoom) : setBig(true),
+        onError: () => setMissing((m) => ({ ...m, [img.src]: true }))
+      }
+    );
+    const nav = /* @__PURE__ */ import_react.default.createElement("div", { className: "car" }, /* @__PURE__ */ import_react.default.createElement("button", { onClick: () => step(-1), "aria-label": "Edellinen" }, "‹"), /* @__PURE__ */ import_react.default.createElement("span", null, img.caption, " (", i + 1, "/", part.images.length, ")"), /* @__PURE__ */ import_react.default.createElement("button", { onClick: () => step(1), "aria-label": "Seuraava" }, "›"));
+    return /* @__PURE__ */ import_react.default.createElement("aside", { className: "glass drawer" }, /* @__PURE__ */ import_react.default.createElement("button", { className: "x", onClick: onClose, "aria-label": "Sulje" }, "✕"), /* @__PURE__ */ import_react.default.createElement("h2", null, part.name), /* @__PURE__ */ import_react.default.createElement("button", { className: "on", onClick: onHighlight }, "Korosta 3D-mallissa"), /* @__PURE__ */ import_react.default.createElement("section", null, /* @__PURE__ */ import_react.default.createElement("h3", null, "Mitä se tekee"), /* @__PURE__ */ import_react.default.createElement("p", null, part.does)), /* @__PURE__ */ import_react.default.createElement("section", null, picture, nav, /* @__PURE__ */ import_react.default.createElement("div", { className: "links" }, /* @__PURE__ */ import_react.default.createElement("a", { href: `https://www.google.com/search?tbm=isch&q=${q}`, target: "_blank", rel: "noopener" }, "Google-kuvat"), /* @__PURE__ */ import_react.default.createElement("a", { href: "https://www.realoem.com/bmw/enUS/select", target: "_blank", rel: "noopener" }, "RealOEM (VIN)"), /* @__PURE__ */ import_react.default.createElement("a", { href: `https://www.google.com/search?q=${q}+varaosa+Suomi`, target: "_blank", rel: "noopener" }, "Varaosahaku"))), /* @__PURE__ */ import_react.default.createElement("section", null, /* @__PURE__ */ import_react.default.createElement("h3", null, "Missä tämä on oikeassa elämässä"), /* @__PURE__ */ import_react.default.createElement("p", null, part.where), /* @__PURE__ */ import_react.default.createElement("p", null, /* @__PURE__ */ import_react.default.createElement("b", null, "Irrotettavat suojat:"), " ", part.covers), /* @__PURE__ */ import_react.default.createElement("p", null, /* @__PURE__ */ import_react.default.createElement("b", null, "Tunnistus:"), " ", part.identify)), /* @__PURE__ */ import_react.default.createElement("section", null, /* @__PURE__ */ import_react.default.createElement("h3", null, "OEM-varaosanumero"), !oem && /* @__PURE__ */ import_react.default.createElement("p", { className: "warn" }, "Ei vahvistettu. Hae RealOEM:sta VIN-numerolla ja liitä tähän."), /* @__PURE__ */ import_react.default.createElement("div", { className: "links" }, /* @__PURE__ */ import_react.default.createElement("input", { value: oem, onChange: (e) => save(e.target.value), placeholder: "OEM-numero", "aria-label": "OEM-numero" }), /* @__PURE__ */ import_react.default.createElement("button", { disabled: !oem, onClick: copy }, "Kopioi")), /* @__PURE__ */ import_react.default.createElement("p", { role: "status" }, msg)), /* @__PURE__ */ import_react.default.createElement("section", null, /* @__PURE__ */ import_react.default.createElement("h3", null, "Huoltotiedot"), ["Pultit", "Osat", "Työkalut", "Vinkki"].map((t, n) => /* @__PURE__ */ import_react.default.createElement("p", { key: t, className: n < 3 ? "mono" : "" }, /* @__PURE__ */ import_react.default.createElement("b", null, t, ":"), " ", service[n])), /* @__PURE__ */ import_react.default.createElement("p", { className: "warn" }, "Suuntaa-antavia: tarkista ISTA:sta VIN-numerolla.")), big && /* @__PURE__ */ import_react.default.createElement("div", { className: "lb" }, /* @__PURE__ */ import_react.default.createElement("button", { onClick: () => {
+      setBig(false);
+      setZoom(false);
+    } }, "Sulje kuva"), /* @__PURE__ */ import_react.default.createElement("div", { className: "frame" }, picture), nav, /* @__PURE__ */ import_react.default.createElement("p", null, "Napauta kuvaa suurentaaksesi.")));
+  }
+
+  // e.ts
+  window.F20 = { PARTS, PartGalleryDrawer };
+})();
+</script>
+<script>
+const h=React.createElement,{useState,useEffect,useRef}=React;
+// id: [nimi, moottori?, sijainti, pultit, osat, työkalut, vinkki]
+const P={
+valve:['Venttiilikoppa',1,'Sylinterikannen päällä.','Kehän E-Torx/Torx-pultit, n. 11–13 kpl.','Kopan tiiviste 1, tulppakaivojen tiivisteet, huohotinletkut ja liittimet.','E-Torx- ja Torx-sarja, pieni momenttiavain, muovinen kaavin.','Noin 10 Nm, kiristä vaiheittain keskeltä ulospäin. Öljy tulppakaivoissa viittaa vuotavaan tiivisteeseen.'],
+coil:['Sytytyspuolat ja tulpat',1,'Venttiilikopan keskilinjalla, yksi per sylinteri.','Puolat yleensä pistoliitoksella; mahdollinen suojakannen kiinnitys vaihtelee.','4 puolaa, 4 tulppaa, 4 sähköliitintä.','Ohutseinäinen 14 mm 12-kulmainen tulppahylsy, jatkovarsi, momenttiavain, puolanvedin.','Vaihda kylmään moottoriin. Tulpat n. 23 Nm. Aloita kierre käsin.'],
+oil:['Öljynsuodattimen kotelo',1,'Moottorin kyljessä, suodatinpanos kannen alla.','Kierrekansi 1; kotelon kiinnityspultit useita (Torx).','Suodatinpanos 1, kannen O-rengas 1, tyhjennystulpan tiiviste 1.','27 mm hylsy, momenttiavain, öljyastia.','Kansi n. 25 Nm. Käytä BMW-hyväksyttyä öljyä (Longlife). Nollaa huoltonäyttö.'],
+turbo:['Turboahdin',1,'Pakosarjan puolella sylinterikannen vieressä.','Pakosarjan ja putkiston mutterit/pultit, V-pannan kiristin, öljy- ja vesiliitännät.','Lämpösuoja, öljyn syöttö- ja paluuputki, jäähdytysletkut, kertakäyttötiivisteet.','Torx/E-Torx, hylsyt, nivelet ja jatkot, momenttiavain, ruosteenirrotin.','Uusi aina tiivisteet ja lukkomutterit. Esitäytä öljylinja ja tarkista paineletkut vuotojen varalta.'],
+pump:['Vesipumppu ja termostaatti',1,'Pumppu moottorin sivulla hihnapyörästön luona; termostaatti sylinterikannen päädyssä.','Molemmissa useita Torx/E-Torx-pultteja.','Pumppu 1, kitkapyörä 1, termostaattikotelo 1, tiivisteet, letkuklemmarit, lämpöanturi.','Torx-sarja, klemmaripihdit, nesteastia, alipainetäyttölaite.','Avaa vain kylmänä. N13:n pumppua pyörittää kitkapyörä: tarkista sen kuluma. Ilmaa järjestelmä huolella.'],
+chain:['Jakoketjun kiristin',1,'Sylinterikannen/lohkon ketjupäädyssä.','Hydraulinen kiristin 1 (iso kierretulppa).','Kiristin 1, tiivisterengas 1.','Sopiva iso hylsy, momenttiavain; ketjutyössä ajoituslukitustyökalut.','Kalina kylmäkäynnistyksessä on varoitusmerkki. Älä pyöritä moottoria kiristin irrotettuna. Tarkista momentti ISTA:sta.'],
+fbrake:['Etujarrut',0,'Etupyörien takana.','Per puoli: 2 liukutappia (7 mm kuusiokolo), 2 satulan kannakkeen pulttia, 1 levyn ruuvi.','2 levyä, 4 palaa, kulumisanturi (yleensä vasen etu), jouset.','17 mm pyörähylsy, 7 mm ja 6 mm kuusiokolo, tunkki ja pukit, jarrumännän painin.','Liukutapit n. 30 Nm, kannake n. 110 Nm, levyn ruuvi n. 16 Nm. Vaihda koko akseli kerralla.'],
+rbrake:['Takajarrut',0,'Takapyörien takana.','Per puoli: 2 liukutappia, 2 kannakkeen pulttia, 1 levyn ruuvi.','2 levyä, 4 palaa, kulumisanturi (yleensä oikea taka).','17 mm hylsy, kuusiokolosarja, männän painin, momenttiavain.','Vapauta käsijarru ennen levyn irrotusta. Momentit tarkistettava akselikohtaisesti.'],
+wheel:['Pyörät ja vanteet',0,'Neljä kulmaa, pulttijako 5×120.','5 pyöränpulttia per pyörä (M14), yhteensä 20. Lukkopultit mahdollisia.','4 vannetta, 4 rengasta, 4 venttiiliä, keskiökupit.','17 mm pyörähylsy, lukkopultin avain, momenttiavain, tunkki ja pukit.','n. 140 Nm ristikkäin. Älä rasvaa kierteitä. Tarkista kiristys noin 100 km jälkeen.'],
+bumper:['Etupuskuri',0,'Auton nokassa.','Torx-ruuveja ylhäällä, pyöränkaarissa ja alapuolella; määrä vaihtelee.','Muoviklipsejä, sivukannattimet, pysäköintitutkan liittimet, sumuvaloliittimet varustelun mukaan.','Torx-sarja, muovinen klipsityökalu, apukäsi.','Irrota liittimet ennen kuin vedät puskurin pois. Teippaa lokasuojat naarmujen varalta.'],
+lamp:['Ajovalot',0,'Nokan molemmissa kulmissa.','Useita Torx-ruuveja per valo (yleensä 3–4).','2 valoyksikköä, liittimet, polttimot tai ohjainyksiköt valotyypin mukaan.','Torx-sarja, klipsityökalu.','Puskuri pitää yleensä irrottaa yksikön vaihtoon. Säädä valot lopuksi. Xenonissa vaarallinen jännite.']};
+
+for(const[id,x]of Object.entries(F20.PARTS))if(x.service)P[id]=[x.name,1,x.where,...x.service];
+function build(el,tag,state,setSel,setHov,api){
+const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,60);
+let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true});}catch(e){el.textContent='WebGL ei ole käytettävissä. Valitse osa listasta.';return;}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;el.appendChild(R.domElement);
+if(T.RoomEnvironment){const p=new T.PMREMGenerator(R);scene.environment=p.fromScene(new T.RoomEnvironment(),.04).texture;p.dispose();}
+const C=new T.OrbitControls(cam,R.domElement);C.enableDamping=true;C.minDistance=1.4;C.maxDistance=16;C.maxPolarAngle=1.52;
+scene.add(new T.HemisphereLight(0xcfe0ff,0x10141a,.35));
+const sun=new T.DirectionalLight(0xffffff,1.1);sun.position.set(3,6,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(sun);
+// lattia: säteittäinen valo ja napakoordinaattiruudukko
+const cv2=document.createElement('canvas');cv2.width=cv2.height=512;const g2=cv2.getContext('2d'),gr=g2.createRadialGradient(256,256,0,256,256,256);
+gr.addColorStop(0,'#56667d');gr.addColorStop(.6,'#222a36');gr.addColorStop(1,'#10141b');g2.fillStyle=gr;g2.fillRect(0,0,512,512);
+const tex=new T.CanvasTexture(cv2);tex.encoding=T.sRGBEncoding;
+const floor=new T.Mesh(new T.CircleGeometry(4.6,96),new T.MeshStandardMaterial({map:tex,roughness:.85,envMapIntensity:.2}));floor.rotation.x=-Math.PI/2;floor.position.y=-.015;floor.receiveShadow=true;scene.add(floor);
+const grid=new T.PolarGridHelper(4.6,24,8,96,0x3d5575,0x2b3a50);grid.position.y=-.01;grid.material.transparent=true;grid.material.opacity=.45;scene.add(grid);
+
+const M=(c,metalness,roughness,o)=>()=>new T.MeshPhysicalMaterial(Object.assign({color:new T.Color(c).convertSRGBToLinear(),metalness,roughness,side:T.DoubleSide},o));
+const paint=M('#6a564a',.65,.32,{clearcoat:1,clearcoatRoughness:.06}),glass=M('#0b1420',.6,.05,{clearcoat:1}),chrome=M('#e8edf2',1,.08),black=M('#07090c',.5,.18,{clearcoat:1}),
+alu=M('#aab1b8',.95,.42),rubber=M('#121315',0,.88),plastic=M('#24282e',.1,.55),red=M('#c2241c',.3,.35,{clearcoat:1}),lens=M('#dcecff',.3,.04,{clearcoat:1,emissive:0x223344}),
+gold=M('#d49a28',.8,.35),copper=M('#9c7258',.9,.45),green=M('#3d9a72',.5,.4),cyan=M('#3b8fd4',.5,.35),pink=M('#c85588',.6,.35);
+const all=[],body=[];
+function add(g,m,x=0,y=0,z=0,id,parent=scene,isBody){const o=new T.Mesh(g,m());o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;o.userData={id,em:o.material.emissive.getHex()};parent.add(o);all.push(o);
+ if(id||isBody){const l=new T.LineSegments(new T.EdgesGeometry(g,35),new T.LineBasicMaterial({color:0x8cc4ff,transparent:true,opacity:isBody?.35:1}));l.visible=false;o.add(l);o.userData.line=l;}
+ if(isBody)body.push(o);return o;}
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+const tube=(pts,r,closed)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>V(...p)),closed,'catmullrom',.25),64,r,14,closed);
+const ext=(s,d,b=.02)=>{const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:24});g.translate(0,0,-d/2);return g;};
+const shape=f=>{const s=new T.Shape();f(s);return s;};
+const rr=(w,h_,r,s=new T.Shape())=>{const x=w/2,y=h_/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s;};
+const lathe=pts=>new T.LatheGeometry(pts.map(p=>new T.Vector2(...p)),48);
+const cyl=(r,l,n=32)=>new T.CylinderGeometry(r,r,l,n);
+// kori
+add(ext(shape(s=>{s.moveTo(-2.12,.27);s.lineTo(-1.76,.24);s.absarc(-1.345,.32,.42,Math.PI,0,true);s.lineTo(.93,.27);s.absarc(1.345,.32,.42,Math.PI,0,true);s.lineTo(2.03,.25);s.lineTo(2.06,.42);s.lineTo(.8,.42);s.lineTo(.8,.9);s.quadraticCurveTo(-.6,.97,-2.02,.96);s.quadraticCurveTo(-2.2,.8,-2.18,.5);}),1.5,.055),paint,0,0,0,0,scene,1);
+for(const k of[-1,1]){
+ add(ext(shape(s=>{s.moveTo(.8,.72);s.lineTo(1.02,.72);s.absarc(1.345,.32,.45,2.3,.84,true);s.quadraticCurveTo(1.9,.58,2.07,.55);s.quadraticCurveTo(2.14,.75,2,.8);s.lineTo(.8,.91);}),.09,.035),paint,0,0,.775*k,0,scene,1);
+ for(const x of[-1.345,1.345])add(tube([[x-.43,.3,.82*k],[x-.31,.62,.83*k],[x,.76,.835*k],[x+.31,.62,.83*k],[x+.43,.3,.82*k]],.028),black,0,0,0,0,scene,1);
+ add(tube([[-.92,.25,.8*k],[.92,.25,.8*k]],.045),black,0,0,0,0,scene,1);
+ add(tube([[.83,.91,.74*k],[.1,1.34,.66*k],[-.7,1.44,.66*k],[-1.62,1.34,.66*k],[-2.02,.98,.72*k]],.035),paint,0,0,0,0,scene,1);
+ // 5-ovinen F20: ikkunakehys, pilarit, ovisaumat, kahvat, valot
+ add(tube([[.72,.94,.755*k],[.1,1.31,.715*k],[-.8,1.38,.715*k],[-1.32,1.31,.718*k],[-1.4,1.06,.74*k],[-.4,.98,.765*k],[.72,.94,.755*k]],.012),black,0,0,0,0,scene,1);
+ add(tube([[-.43,.97,.745*k],[-.5,1.38,.715*k]],.038),black,0,0,0,0,scene,1);
+ add(tube([[-1.02,1.02,.74*k],[-1.04,1.36,.715*k]],.016),black,0,0,0,0,scene,1);
+ add(ext(shape(t=>{t.moveTo(-1.38,.98);t.lineTo(-2.03,.97);t.lineTo(-1.66,1.34);t.lineTo(-1.27,1.37);t.lineTo(-1.34,1.3);t.closePath();}),.05,.008),paint,0,0,.705*k,0,scene,1);
+ for(const line of[[[.74,.93],[.83,.65],[.78,.31]],[[-.43,.96],[-.45,.31]],[[-1.4,.98],[-1.36,.72],[-1.0,.45],[-.98,.31]]])add(tube(line.map(([x,y])=>[x,y,.81*k]),.0045),black,0,0,0,0,scene,1);
+ for(const x of[-.2,-1.14])add(ext(rr(.19,.042,.02),.025,.008),paint,x,.84,.825*k,0,scene,1);
+ add(tube([[-1.85,.72,.808*k],[-.4,.7,.815*k],[.8,.66,.815*k]],.007),paint,0,0,0,0,scene,1);
+ add(ext(shape(t=>{t.moveTo(-2.19,.95);t.lineTo(-1.88,.93);t.quadraticCurveTo(-1.96,.76,-2.19,.75);t.closePath();}),.02,.008),red,0,0,.81*k,0,scene,1);
+ add(ext(shape(t=>{t.moveTo(2.08,.71);t.quadraticCurveTo(1.9,.82,1.7,.79);t.quadraticCurveTo(1.85,.65,2.08,.62);t.closePath();}),.018,.008),lens,0,0,.857*k,'lamp');
+ add(ext(rr(.17,.1,.045),.07),paint,.62,1.02,.87*k,0,scene,1);
+}
+add(ext(shape(s=>{s.moveTo(.8,.91);s.lineTo(.12,1.34);s.quadraticCurveTo(-.7,1.46,-1.63,1.33);s.lineTo(-2.02,.96);}),1.38,.015),glass,0,0,0,0,scene,1);
+add(ext(shape(s=>{s.moveTo(.14,1.34);s.quadraticCurveTo(-.7,1.47,-1.63,1.34);s.lineTo(-1.65,1.37);s.quadraticCurveTo(-.7,1.51,.14,1.37);}),1.3),paint,0,0,0,0,scene,1);
+add(ext(rr(.3,.035,.015),1.1),black,-1.72,1.33,0,0,scene,1);
+add(ext(shape(t=>{t.moveTo(-1.28,1.46);t.lineTo(-1.58,1.45);t.quadraticCurveTo(-1.52,1.54,-1.46,1.55);t.closePath();}),.035,.01),paint,0,0,0,0,scene,1);
+// keula: puskuri, munuaiset, valot
+add(ext(shape(s=>{s.moveTo(2,.23);s.lineTo(2.15,.27);s.quadraticCurveTo(2.22,.4,2.13,.52);s.lineTo(1.99,.52);}),1.6,.035),paint,0,0,0,'bumper');
+add(ext(rr(.8,.11,.04),.02,.01).rotateY(Math.PI/2),black,2.245,.34,0,'bumper');
+add(ext(rr(1.52,.24,.08),.04).rotateY(Math.PI/2),black,2.045,.645,0,0,scene,1);
+for(const k of[-1,1]){
+ const ring=rr(.3,.17,.07);ring.holes.push(rr(.255,.125,.05,new T.Path()));
+ add(ext(ring,.03,.012).rotateY(Math.PI/2),chrome,2.1,.63,.17*k,0,scene,1);
+ for(let i=-3;i<4;i++)add(new T.BoxGeometry(.02,.125,.012),black,2.095,.63,.17*k+i*.034,0,scene,1);
+ add(ext(rr(.38,.14,.055),.03).rotateY(Math.PI/2),black,2.09,.65,.54*k,'lamp');
+ for(const d of[-.085,.085]){add(new T.TorusGeometry(.047,.008,10,40).rotateY(Math.PI/2),lens,2.135,.65,.54*k+d,'lamp');add(new T.SphereGeometry(.027,20,12),lens,2.115,.65,.54*k+d,'lamp');}
+ add(ext(rr(.34,.16,.05),.04).rotateY(Math.PI/2),red,-2.225,.8,.55*k,0,scene,1);
+}
+// diffuusori ja pakoputket (vasemmalla)
+add(ext(rr(1.3,.17,.05),.08).rotateY(Math.PI/2),plastic,-2.19,.34,0,0,scene,1);
+for(let i=-2;i<3;i++)add(ext(rr(.14,.09,.02),.015,.006),black,-2.255,.28,i*.12,0,scene,1);
+for(const z of[-.42,-.55])add(lathe([[.04,-.09],[.058,-.09],[.058,.09],[.05,.095],[.043,.08],[.04,-.09]]).rotateZ(Math.PI/2),chrome,-2.25,.32,z,0,scene,1);
+// konepelti
+const hood=new T.Group();hood.position.set(.8,.935,0);hood.rotation.order='ZYX';scene.add(hood);
+const lid=new T.Group();lid.rotation.z=-.095;hood.add(lid);
+add(ext(shape(s=>{s.moveTo(0,-.74);s.lineTo(1.0,-.72);s.quadraticCurveTo(1.3,-.66,1.32,-.3);s.lineTo(1.32,.3);s.quadraticCurveTo(1.3,.66,1,.72);s.lineTo(0,.74);}),.012,.012).rotateX(Math.PI/2),paint,0,0,0,0,lid,1);
+for(const k of[-1,1])add(tube([[.03,.022,.5*k],[.7,.028,.4*k],[1.29,.018,.29*k]],.009),paint,0,0,0,0,lid,1);
+// pyörät ja jarrut
+for(const[x,e]of[[1.345,'f'],[-1.345,'r']])for(const k of[-1,1]){
+ const w=new T.Group();w.position.set(x,.33,.79*k);w.scale.z=k;scene.add(w);
+ const P2=(g,m,z,id)=>add(g,m,0,0,z,id,w);
+ P2(lathe([[.23,-.1],[.3,-.105],[.33,-.07],[.33,.07],[.3,.105],[.23,.1]]).rotateX(Math.PI/2),rubber,.02,'wheel');
+ P2(lathe([[.21,-.09],[.235,-.08],[.215,0],[.228,.09],[.242,.105],[.222,.115],[.205,.095]]).rotateX(Math.PI/2),alu,.02,'wheel');
+ for(let i=0;i<7;i++)for(const d of[-.07,.07]){const a=i*Math.PI*2/7+d;P2(ext(shape(s=>{s.moveTo(-.014,.05);s.lineTo(.014,.05);s.lineTo(.01,.215);s.lineTo(-.01,.215);}),.018,.006),alu,.115,'wheel').rotation.z=a;}
+ P2(cyl(.062,.04).rotateX(Math.PI/2),chrome,.12,'wheel');
+ for(let i=0;i<5;i++)P2(cyl(.01,.015,6).rotateX(Math.PI/2),black,.145,'wheel').position.set(Math.cos(i*1.2566)*.04,Math.sin(i*1.2566)*.04,.145);
+ P2(lathe([[.065,.05],[.08,.05],[.085,.012],[.175,.012],[.175,-.012],[.075,-.012]]).rotateX(Math.PI/2),alu,.015,e+'brake');
+ P2(ext(shape(s=>{s.absarc(0,0,.195,2.5,3.8,false);s.absarc(0,0,.11,3.8,2.5,true);}),.055,.01),red,.035,e+'brake');
+}
+// N13
+const E=(g,m,x,y,z,id)=>add(g,m,x,y,z,id);
+E(ext(rr(.66,.25,.04),.32),alu,1.34,.56,0);
+E(ext(rr(.68,.31,.08),.04,.025).rotateX(Math.PI/2),plastic,1.34,.72,0,'valve');
+for(let i=0;i<7;i++)E(cyl(.012,.02,6),chrome,1.04+i*.1,.77,i%2?.13:-.13,'valve');
+for(let i=0;i<4;i++){const x=1.1+i*.16;E(lathe([[0,-.05],[.025,-.05],[.025,.02],[.045,.03],[.045,.055],[0,.06]]),black,x,.775,0,'coil');E(ext(rr(.05,.09,.015),.02,.006).rotateX(Math.PI/2),gold,x,.832,.02,'coil');
+ E(tube([[x,.68,.16],[x,.78,.24],[x,.74,.34],[x,.64,.37]],.032),plastic);}
+E(tube([[1.04,.62,.39],[1.66,.62,.39]],.065),plastic);
+E(new T.TorusGeometry(.082,.045,16,40),copper,1.28,.62,-.29,'turbo');
+E(lathe([[.03,-.08],[.075,-.06],[.075,.02],[.045,.04],[.045,.09]]).rotateZ(-Math.PI/2),alu,1.39,.62,-.29,'turbo');
+E(tube([[1.28,.54,-.3],[1.4,.46,-.45],[1.85,.47,-.45],[1.95,.5,0],[1.9,.5,.45],[1.7,.62,.39]],.042),black,0,0,0,'chargepipe');
+E(tube([[1.48,.62,-.29],[1.6,.74,-.45],[1.3,.77,-.5],[.95,.7,-.45]],.045),plastic,0,0,0,'chargepipe');
+E(lathe([[0,-.13],[.065,-.13],[.075,.07],[.095,.09],[.095,.11]]),green,1.78,.62,.27,'oil');E(cyl(.072,.05,6),black,1.78,.755,.27,'oil');
+E(cyl(.085,.07).rotateZ(Math.PI/2),cyan,1.75,.52,-.2,'pump');E(tube([[1.7,.55,-.18],[1.72,.72,-.1],[1.92,.72,-.2]],.035),cyan,0,0,0,'pump');
+E(new T.TorusGeometry(.1,.012,8,40).rotateY(Math.PI/2),rubber,1.72,.55,-.11,'pump');
+E(cyl(.045,.14,6).rotateX(Math.PI/2),pink,.97,.66,.21,'chain');
+E(cyl(.045,.09).rotateZ(Math.PI/2),chrome,.95,.74,-.1,'hpfp');
+E(cyl(.07,.11).rotateZ(Math.PI/2),alu,1.77,.46,.4,'alternator');
+E(new T.BoxGeometry(.07,.05,.06),cyan,1.5,.705,.39,'sensor');
+// jäähdytin ja lukkopelti
+E(new T.BoxGeometry(.04,.26,1.04),black,1.99,.59,0);for(let i=0;i<9;i++)E(new T.BoxGeometry(.008,.006,1),alu,1.966,.48+i*.027,0);
+E(tube([[1.93,.73,-.66],[1.97,.755,-.3],[1.97,.755,.3],[1.93,.73,.66]],.025),alu);
+
+const ray=new T.Raycaster(),p=new T.Vector2(),bb=new T.Box3(),q=V(0,0,0);let down=null,f,last='';
+const pick=ev=>{const r=R.domElement.getBoundingClientRect();p.set((ev.clientX-r.left)/r.width*2-1,1-(ev.clientY-r.top)/r.height*2);ray.setFromCamera(p,cam);
+ const hit=ray.intersectObjects(all.filter(o=>!(state.current.mode===2&&body.includes(o))),false)[0];return hit&&hit.object.userData.id||null;};
+const c=R.domElement;
+c.onpointerdown=ev=>down=[ev.clientX,ev.clientY];
+c.onpointermove=ev=>{if(!down){const id=pick(ev);setHov(id);const t=document.getElementById('tt');t.style.display=id?'block':'none';if(id){t.textContent=P[id][0];t.style.left=ev.clientX+14+'px';t.style.top=ev.clientY+14+'px';}c.style.cursor=id?'pointer':'grab';}};
+c.onpointerup=ev=>{if(down&&Math.hypot(ev.clientX-down[0],ev.clientY-down[1])<7){const id=pick(ev);if(id)setSel(id);}down=null;};
+c.onpointercancel=()=>down=null;c.onpointerleave=()=>{document.getElementById('tt').style.display='none';setHov(null);};
+let blink=null,until=0;
+const go=(a,t)=>{const k=Math.max(1,1.15/cam.aspect);C.target.set(...t);cam.position.set(...a).sub(C.target).multiplyScalar(k).add(C.target);C.update();};
+api.current={reset:()=>go([4.7,2.3,4.2],[0,.6,0]),engine:()=>go([3,2.4,1.6],[1.35,.62,0])};
+api.current.focus=id=>{const b=new T.Box3();all.forEach(o=>{if(o.userData.id===id)b.expandByObject(o);});const t=b.getCenter(V(0,0,0));
+ if(id.endsWith('brake')||id==='wheel')t.set(id==='rbrake'?-1.345:1.345,.33,.8);if(id==='lamp')t.set(2.1,.65,.54);
+ const off=P[id][1]?V(.9,1.3,t.z<0?-1:1):V(id==='rbrake'?-.6:1,.6,1.8);go([t.x+off.x,t.y+off.y,t.z+off.z],[t.x,t.y,t.z]);blink=id;until=performance.now()+3000;};
+api.current.snap=()=>{const old=R.getSize(new T.Vector2()),pr=R.getPixelRatio();R.setPixelRatio(1);R.setSize(960,640,false);
+ for(const o of all){const m=o.material;m.opacity=1;m.transparent=false;m.depthWrite=true;m.needsUpdate=true;o.castShadow=true;if(o.userData.id)m.emissive.setHex(o.userData.em);if(o.userData.line)o.userData.line.visible=false;}
+ hood.visible=false;scene.background=new T.Color(0x1a212c);
+ const at={valve:[1.5,.76,-.08],coil:[1.26,.85,0],oil:[1.78,.79,.27],turbo:[1.28,.65,-.3],pump:[1.75,.56,-.2],chain:[.97,.7,.21],hpfp:[.95,.74,-.1],alternator:[1.77,.48,.4],sensor:[1.5,.72,.39],chargepipe:[1.5,.77,-.47]},every=Object.keys(at);
+ const out=[['front','Edestä',[3.2,2.3,0],every],['top','Päältä',[1.4,3,0],every],['left','Vasemmalta',[1.6,1.9,-1.9],['valve','coil','turbo','pump','hpfp','chargepipe']],['right','Oikealta',[1.6,1.9,1.9],['valve','coil','oil','chain','alternator','sensor']],['close','Lähikuva',[2,1.55,.7],['valve','coil','turbo','hpfp','sensor']],['far','Kauempaa',[4.2,2.8,2.6],every]].map(([id,title,pos,ids])=>{
+  const k=new T.PerspectiveCamera(36,1.5,.1,60);if(id==='top')k.up.set(1,0,0);k.position.set(...pos);k.lookAt(1.38,.62,0);k.updateMatrixWorld();R.render(scene,k);
+  return{id,title,src:R.domElement.toDataURL('image/jpeg',.85),pts:Object.fromEntries(ids.map(i=>{const v=V(...at[i]).project(k);return[i,[(v.x+1)*50,(1-v.y)*50]];}))};});
+ out.parts={};floor.visible=grid.visible=false;
+ for(const id of EP){const b=new T.Box3();all.forEach(o=>{o.visible=o.userData.id===id;if(o.visible)b.expandByObject(o);});const sp=b.getBoundingSphere(new T.Sphere()),k=new T.PerspectiveCamera(36,1.5,.01,60);k.position.set(.8,.9,id==='turbo'||id==='hpfp'||id==='chargepipe'?-1:1).normalize().multiplyScalar(sp.radius*3.4).add(sp.center);k.lookAt(sp.center);R.render(scene,k);out.parts[id]=R.domElement.toDataURL('image/jpeg',.85);}
+ all.forEach(o=>o.visible=true);floor.visible=grid.visible=true;
+ hood.visible=true;scene.background=null;R.setPixelRatio(pr);R.setSize(old.x,old.y);return out;};
+const size=()=>{const w=el.clientWidth,H=el.clientHeight;if(w&&H){R.setSize(w,H);cam.aspect=w/H;cam.updateProjectionMatrix();last='';}};
+const ro=new ResizeObserver(size);ro.observe(el);size();api.current.reset();
+(function loop(){f=requestAnimationFrame(loop);const{sel,mode,hover}=state.current,w=el.clientWidth,H=el.clientHeight;
+ hood.rotation.z+=((mode===1?.9:0)-hood.rotation.z)*.09;
+ const key=(w<760&&sel?1:0)+':'+w;if(key!==last){last=key;key[0]==='1'?cam.setViewOffset(w,H,0,H*.17,w,H):cam.clearViewOffset();}
+ bb.makeEmpty();
+ for(const o of all){const{id,line,em}=o.userData,isB=body.includes(o),x=mode===2&&isB,m=o.material,op=x?.09:1;
+  if(m.opacity!==op){m.opacity=op;m.transparent=x;m.depthWrite=!x;m.needsUpdate=true;o.castShadow=!x;}
+  if(id){m.emissive.setHex(id===sel?0x0b3f8c:id===hover?0x17324f:em);if(id===sel)bb.expandByObject(o);}
+  if(id&&id===blink&&performance.now()<until)m.emissive.setHex(Math.floor(performance.now()/250)%2?0x2f9bff:0);
+  if(line)line.visible=isB?x:id===sel||id===hover;}
+ C.update();R.render(scene,cam);
+ if(sel){bb.getCenter(q);q.y=bb.max.y;if(sel==='wheel'||sel.endsWith('brake'))q.set(sel==='rbrake'?-1.345:1.345,.55,cam.position.z<0?-.9:.9);
+  if(sel==='lamp')q.set(2.14,.72,cam.position.z<0?-.54:.54);q.project(cam);
+  tag.current.style.display=q.z<1?'block':'none';tag.current.style.transform=`translate(${(q.x+1)*w/2}px,${(1-q.y)*H/2}px)`;}else tag.current.style.display='none';
+})();
+return()=>{cancelAnimationFrame(f);ro.disconnect();C.dispose();R.dispose();c.remove();};
+}
+const EP=['valve','coil','oil','turbo','pump','chain','hpfp','alternator','sensor','chargepipe'];
+const ACC={valve:['Keskitaso','Päältä. Poista moottorin suojakansi, irrota puolat, liittimet ja huohotinletkut.'],
+coil:['Helppo','Päältä. Poista suojakansi, avaa liitin ja vedä puola suoraan ylös.'],
+oil:['Helppo','Päältä. Suodatinkansi avataan ylhäältä; koko kotelon irrotus on selvästi työläämpi.'],
+turbo:['Vaativa','Pakosarjan puolelta päältä ja alta. Alasuoja, lämpösuojat ja putkisto pois.'],
+pump:['Keskitaso','Alta ja oikean etupyörän kaaren kautta. Alasuoja ja sisälokasuoja pois.'],
+chain:['Vaativa','Moottorin ketjupäästä. Suojat pois tieltä; selvitä ensin ajoituslukituksen tarve ISTA:sta.'],
+hpfp:['Keskitaso','Päältä tulipellin puolelta. Suojakansi pois ja polttoainepaine ensin pois.'],
+alternator:['Vaativa','Alta ja edestä. Akku irti, alasuoja pois, hihna löysälle.'],
+sensor:['Helppo','Päältä. Suojakansi pois, liitin ja ruuvit auki.'],
+chargepipe:['Keskitaso','Päältä ja alta. Alasuoja pois ja pikaliittimet auki.']};
+const NOTE={valve:'Moottorin päällimmäinen musta kansi.',coil:'Neljä peräkkäin kannen keskellä.',oil:'Pystyssä oleva kotelo, kierrekansi ylhäällä.',turbo:'Ahdin ahtoputkien päässä.',pump:'Moottorin etupäässä.',chain:'Ketjupäädyssä tulipellin puolella.'};
+const load=()=>{try{return JSON.parse(localStorage.getItem('f20gal'))||{};}catch(e){return{};}};
+// piirretyt työkalukuvat
+const bar='<path d="M30 110L150 50" stroke-width="14"/>',sock=t=>'<path d="M70 35h60v95H70z"/><path d="M70 60h60M82 35v25M100 35v25M118 35v25"/><text x="100" y="104">'+t+'</text>',hex=t=>'<path d="M55 30v80h100" stroke-width="15"/><text x="125" y="70">'+t+'</text>';
+const TOOLS=[
+['ratchet','Räikkäavain','Hylsyjen pyörittämiseen kaikissa töissä.',bar+'<circle cx="155" cy="48" r="24"/><rect x="147" y="40" width="16" height="16"/>'],
+['torque','Momenttiavain','Kiristää oikeaan momenttiin: tulpat, pyörät, jarrut.',bar+'<circle cx="158" cy="46" r="18"/><path d="M35 108l32-16" stroke-width="26"/><path d="M85 83l8 14M97 77l8 14"/>'],
+['ext','Jatkovarsi ja nivel','Ahtaisiin paikkoihin, esim. turbo ja tulpat.','<path d="M30 80h100" stroke-width="12"/><rect x="130" y="65" width="30" height="30"/><circle cx="170" cy="80" r="13"/>'],
+['torx','Torx-sarja','Suojat, puskuri, valot ja anturit.','<path d="M100 25l14 27 30-3-16 31 16 31-30-3-14 27-14-27-30 3 16-31-16-31 30 3z"/>'],
+['etorx','E-Torx-hylsyt','Moottorin ulkokantaiset tähtipultit.',sock('E')],
+['plug','14 mm tulppahylsy (12-kulmainen)','Sytytystulpat.',sock('14')],
+['s27','27 mm hylsy','Öljynsuodattimen kansi.',sock('27')],
+['s17','17 mm pyörähylsy','Pyöränpultit.',sock('17')],
+['hex','7 mm ja 6 mm kuusiokoloavaimet','Jarrusatulan liukutapit ja levyn ruuvi.',hex('6 / 7')],
+['coil','Puolanvedin','Sytytyspuolien irrotus vaurioittamatta.','<path d="M100 110V45M70 45h60M75 110h50M75 110v20M125 110v20" stroke-width="11"/>'],
+['clamp','Klemmaripihdit','Jäähdytysletkujen jousiklemmarit.','<path d="M45 135L115 60M155 135L85 60M85 60l-8-30M115 60l8-30" stroke-width="11"/><circle cx="100" cy="76" r="8"/>'],
+['clip','Muovinen klipsityökalu','Muovisuojien ja klipsien irrotus.','<path d="M40 130l85-75 15-30 18 18-30 18-75 85z"/>'],
+['piston','Jarrumännän painin','Painaa männän takaisin ennen uusia paloja.','<rect x="40" y="40" width="18" height="80"/><path d="M58 80h95M153 55v50" stroke-width="11"/>'],
+['jack','Tunkki ja pukit','Auton nosto ja tuenta. Älä koskaan mene pelkän tunkin varaan.','<path d="M30 130h140M50 130l70-55M120 130L60 75M55 72h25" stroke-width="11"/><path d="M140 130l15-60 15 60"/>'],
+['timing','Ajoituslukitustyökalut','Lukitsevat nokka- ja kampiakselin ketjutöissä.','<circle cx="65" cy="65" r="30"/><circle cx="135" cy="65" r="30"/><path d="M35 110h130v18H35z"/>']];
+const toolSrc=g=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="#3a4658" stroke="#cfe0f5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><style>text{font:700 24px sans-serif;text-anchor:middle;fill:#fff;stroke:none}</style>'+g+'</svg>');
+P.lamp[6]='LED-ajovaloissa ei ole vaihdettavia polttimoita. Älä avaa umpiota tai mittaa LED-puolta. Vianhaku BMW-diagnostiikalla; uusi yksikkö voi vaatia koodauksen. Puskuri pitää yleensä irrottaa.';
+// periaatekaaviot: [komponentti, johdon selite]
+const DIAG=[
+['Lataus ja käynnistys',[['Akku (tavaratila)','paksu plus-kaapeli'],['Plus-liitinpiste konehuoneessa','B+'],['Käynnistin ja laturi','ohjaus ja latausvalvonta'],['Moottorinohjaus (DME)','maadoitus koriin']]],
+['Sytytys',[['DME-rele ja sulake','+12 V syöttö'],['4 sytytyspuolaa','ohjaussignaali, oma johto per puola'],['Moottorinohjaus (DME)','tahdistus antureilta'],['Kampi- ja nokka-akselin anturit','']]],
+['LED-ajovalot',[['Valokatkaisin','viesti'],['FEM (etuosan korimoduuli)','syöttö, maa ja ohjaus'],['LED-ohjainyksikkö','vakiovirta, älä mittaa'],['LED-valoyksikkö','']]],
+['Väylät (periaate)',[['Diagnostiikkaliitin (OBD)','D-CAN'],['Keskusyhdyskäytävä (gateway, FEM)','PT-CAN'],['DME, DSC, vaihteisto','']]]];
+const diagSrc=n=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 '+(n.length*80-30)+'" font-family="sans-serif" font-size="13" fill="#fff" text-anchor="middle">'+n.map(([t,w],i)=>'<rect x="20" y="'+(i*80+2)+'" width="260" height="40" rx="6" fill="#253348" stroke="#8cc4ff"/><text x="150" y="'+(i*80+27)+'">'+t+'</text>'+(i<n.length-1?'<path d="M40 '+(i*80+42)+'v40" stroke="#f0b429" stroke-width="3"/><text x="160" y="'+(i*80+66)+'" font-size="11" fill="#b9c7da">'+w+'</text>':'')).join('')+'</svg>');
+const ELEC=[
+['Akku','Yleensä tavaratilan oikealla puolella, usein AGM. Vaihdon jälkeen akku rekisteröidään diagnostiikalla. Irrota miinus ensin ja kiinnitä viimeisenä.'],
+['Sulakkeet','Sulakerasiat hansikaslokeron takana ja tavaratilassa. Tarkista paikka ja koko auton omasta sulakekortista. Älä koskaan vaihda suurempaan.'],
+['Apukäynnistys','Käytä konehuoneen plus-liitinpistettä ja sille tarkoitettua maadoituspistettä.'],
+['Turvallisuus','Älä mittaa turvatyynyjen (keltaiset liittimet) piirejä. Virta pois ennen liittimien irrotusta. Älä puhkaise johtoja tai juota väyläjohtoja arvaamalla.'],
+['Sähkötyökalut','Digitaalinen yleismittari, BMW-yhteensopiva diagnostiikka, sulakemittapäät, pinnityökalut, puristuspihdit ja kutistesukat, akkulaturi (AGM-tila), Torx-sarja ja klipsityökalu.'],
+['Tarkat kaaviot','Alla olevat ovat yksinkertaistettuja periaatekaavioita. Pinnijärjestykset, johtovärit ja sulakenumerot saat BMW:n ISTA:sta tai AOS-palvelusta VIN-numerolla.']];
+TOOLS.push(['meter','Digitaalinen yleismittari','Jännitteen, maadoituksen ja johdon jatkuvuuden mittaus.','<rect x="55" y="15" width="90" height="130" rx="10"/><rect x="67" y="27" width="66" height="32"/><circle cx="100" cy="98" r="24"/><text x="100" y="51">12.6V</text>'],
+['diag','BMW-diagnostiikka (OBD)','Vikakoodit, akun rekisteröinti ja koodaus.','<path d="M55 25h90l-12 45H67z"/><path d="M100 70v45q0 25 45 25" stroke-width="10"/><text x="100" y="55">OBD</text>'],
+['crimp','Puristuspihdit ja pinnityökalut','Liitinkorjaukset.','<path d="M50 140L110 55M150 140L90 55M90 55L80 20h15l10 25 10-25h15l-10 35" stroke-width="11"/>']);
+const BASE='Auto tasaiselle, käsijarru päälle, sytytys pois ja moottori kylmäksi.';
+const LIFT='Löysää pultit, nosta nostokohdasta ja tue pukeille. Älä mene pelkän tunkin varaan.';
+const END='Kokoa päinvastaisessa järjestyksessä, koekäytä ja tarkista vuodot ja vikakoodit.';
+// [nimi, vaikeus, vaiheet erotettuna |]
+const GUIDES=[
+['Öljyn ja suodattimen vaihto','Helppo','Lämmitä moottori haaleaksi ja sammuta.|'+LIFT+'|Avaa suodatinkansi (27 mm), jotta öljy valuu kotelosta.|Avaa alasuoja ja tyhjennystulppa, valuta astiaan.|Vaihda suodatin, O-rengas ja tulpan tiiviste.|Kiristä kansi n. 25 Nm, tulppa ISTA:n momenttiin.|Täytä hyväksyttyä öljyä vähän alle määrän, käytä moottoria, tarkista pinta ja nollaa huoltonäyttö.'],
+['Sytytystulpat ja puolat','Helppo',BASE+'|Poista suojakansi.|Avaa puolan liitin varovasti ja vedä puola suoraan ylös.|Puhalla tulppakaivo puhtaaksi ennen avaamista.|Avaa tulppa 14 mm tulppahylsyllä.|Vertaa uuden tulpan tyyppi, kierrä käsin alkuun ja kiristä n. 23 Nm.|Vaihda yksi sylinteri kerrallaan. '+END],
+['Venttiilikopan tiiviste','Keskitaso',BASE+'|Poista suojakansi ja puolat.|Irrota liittimet, johtosarja ja huohotinletkut, merkitse paikat.|Avaa pultit vähitellen ulkoa keskelle.|Nosta koppa, puhdista pinnat. Älä pudota roskia koneeseen.|Asenna uudet tiivisteet.|Kiristä keskeltä ulos n. 10 Nm. '+END],
+['Öljynsuodattimen kotelon tiiviste','Keskitaso',BASE+'|Tyhjennä öljy ja tarvittaessa jäähdytysneste.|Irrota tiellä olevat putket.|Avaa kotelon pultit ja irrota kotelo.|Puhdista pinnat ja vaihda tiivisteet.|Kiristä ISTA:n momenttiin ja täytä nesteet. '+END],
+['Vesipumppu ja termostaatti','Keskitaso',BASE+'|Irrota akun miinus, pyöränkaaren suoja ja alasuoja.|Tyhjennä jäähdytysneste astiaan.|Irrota letkut ja liittimet.|Irrota pumppu tai termostaattikotelo, tarkista kitkapyörä.|Asenna uudet tiivisteet ja kiristä ISTA:n mukaan.|Täytä alipaineella, ilmaa ohjeen mukaan ja seuraa lämpötilaa.'],
+['Turboahdin','Vaativa, harkitse ammattilaista',BASE+'|Irrota akku, suojat ja lämpösuojat.|Tyhjennä jäähdytysneste.|Irrota ahto- ja imuputket, tulppaa aukot.|Irrota pakoputki, öljy- ja vesilinjat sekä turbon kiinnitys.|Selvitä vian syy ja vaihda öljylinjat, tiivisteet ja mutterit.|Esitäytä turbo öljyllä, kokoa ja vaihda öljy. Käytä aluksi tyhjäkäyntiä.'],
+['Jakoketju ja kiristin','Vaativa, suosittelen ammattilaista','Lue koko ISTA-ohje ennen aloittamista ja hanki ajoituslukitustyökalut.|Irrota akku ja suojat.|Aseta moottori ajoitusasentoon ja lukitse ohjeen mukaan.|Vaihda kiristin ja tiivisterengas; ketjutyössä myös ohjurit ja kertakäyttöpultit.|Pyöritä moottoria käsin kaksi kierrosta ja tarkista ajoitus.|Älä käynnistä, jos ajoituksesta on pienintäkään epäilystä.'],
+['Korkeapainepumppu','Vaativa, tulenvaara',BASE+'|Ei avotulta, hyvä tuuletus, sammutin lähelle.|Poista polttoainepaine ISTA:n ohjeen mukaan.|Irrota akku, liittimet ja putket, tulppaa aukot.|Irrota pumppu tasaisesti.|Asenna uudet tiivisteet ja putki, kiristä momenttiin.|Tarkista tiiviys. Älä koske käsin painelinjan vuotokohtaan.'],
+['Laturi ja apulaitehihna','Vaativa',BASE+'|Irrota akun miinus.|Poista alasuoja ja tarvittavat osat tilan saamiseksi.|Piirrä hihnan reitti, löysää kiristin ja irrota hihna.|Irrota laturin johdot ja pultit.|Asenna, kiristä ja varmista hihnan istuvuus urissa. '+END],
+['MAF/MAP-anturi','Helppo',BASE+'|Lue vikakoodit ensin.|Avaa liitin ja ruuvit.|Vedä anturi suoraan ulos koskematta elementtiin.|Vaihda O-rengas ja asenna kevyesti kiristäen.|Nollaa koodit ja koeaja.'],
+['Ahtoputki','Keskitaso',BASE+'|Poista alasuoja ja suojakansi.|Avaa pikaliittimen lukitus, älä väännä väkisin.|Irrota putki ja tarkista halkeamat ja öljyisyys.|Vaihda O-renkaat ja napsauta liitin pohjaan.|Varmista vetämällä ja koeaja.'],
+['Etu- tai takajarrut','Keskitaso, turvallisuuskriittinen','Auto tasaiselle, kiilaa pyörät. Takajarruissa vapauta käsijarru.|'+LIFT+'|Irrota satula ja ripusta se, älä jätä letkun varaan.|Irrota kannake ja levyn ruuvi, vaihda levy puhtaalle navalle.|Seuraa jarrunestesäiliötä ja paina mäntä sisään.|Asenna palat, uusi kulumisanturi ja momentit.|Pumppaa poljin kovaksi ENNEN liikkeelle lähtöä, nollaa huoltonäyttö ja sisäänaja varoen.'],
+['Jarrunesteen vaihto','Keskitaso, turvallisuuskriittinen','Tarkista nesteen tyyppi säiliön korkista ja käsikirjasta.|'+LIFT+'|Pidä säiliö koko ajan täytenä.|Ilmaa pyörä kerrallaan ISTA:n järjestyksessä painelaitteella tai apurin kanssa.|Sulje ilmausruuvit, tarkista polkimen tuntuma ja vuodot.'],
+['Pyörän vaihto','Helppo',BASE+'|'+LIFT+'|Irrota pyörä ja puhdista navan pinta.|Kierrä pultit käsin, kiristä kevyesti ristikkäin.|Laske auto ja kiristä n. 140 Nm.|Tarkista rengaspaineet ja jälkikiristys.'],
+['Etupuskurin irrotus','Keskitaso',BASE+'|Teippaa lokasuojien reunat.|Irrota ylä-, alaosan ja pyöränkaarien ruuvit.|Vapauta sivukiinnikkeet apurin kanssa.|Irrota liittimet ennen puskurin siirtämistä. '+END],
+['LED-ajovalon vaihto','Keskitaso',BASE+'|Lue vikakoodit ja varmista vian syy.|Irrota akun miinus ja etupuskuri.|Avaa valon ruuvit ja liitin.|Asenna oikea yksikkö. Älä avaa umpiota.|Koodaa tarvittaessa ja säädä valojen suuntaus.'],
+['Ilmansuodatin','Helppo',BASE+'|Avaa suodatinkotelon kiinnikkeet.|Nosta vanha suodatin ja imuroi kotelo.|Aseta uusi oikein päin ja sulje tiiviisti.'],
+['Raitisilmasuodatin','Helppo',BASE+'|Tarkista sijainti auton käsikirjasta.|Avaa kansi, merkitse virtaussuunta.|Vaihda suodatin ja sulje kansi tiiviisti.'],
+['Akun vaihto','Keskitaso','Sytytys pois, avaa tavaratilan oikean puolen verhoilu.|Irrota miinus ensin, sitten plus.|Irrota huohotinletku ja kiinnitys.|Asenna samantyyppinen akku (AGM tai muu), plus ensin.|Rekisteröi akku diagnostiikalla.']];
+// [vika, oireet, tarkista ensin, kiireellisyys]
+const FAULTS=[
+['Jakoketju ja kiristin','Kalina kylmäkäynnistyksessä, ajoitusvikakoodit, tehon puute.','Öljyn määrä ja vaihtohistoria, vikakoodit, ketjun venymä diagnostiikalla.','Kiireellinen: älä jatka ajoa, jos kalina on kovaa.'],
+['Korkeapainepumppu','Pitkä käynnistys, nykiminen, vikatila kiihdytyksessä.','Vikakoodit sekä polttoaineen matala- ja korkeapaine diagnostiikalla.','Korjaa pian.'],
+['Karsta imuventtiileissä','Epätasainen tyhjäkäynti, sytytyskatkot, tehon heikkeneminen.','Sulje ensin pois tulpat ja puolat, sitten tähystä imukanavat.','Seuraa, puhdista tarvittaessa.'],
+['Tulpat ja puolat','Nykiminen kuormalla, moottorin merkkivalo.','Sylinterikohtaiset koodit; vaihda puola toiseen sylinteriin ja katso siirtyykö vika.','Korjaa pian, katalysaattori voi vaurioitua.'],
+['Jäähdytysjärjestelmä','Nestevaje, ylikuumenemisvaroitus, makea haju.','Termostaattikotelo, pumppu, kitkapyörä, letkut. Tarkista kylmänä.','Ylikuumetessa pysäytä heti.'],
+['Öljyvuodot ja öljynkulutus','Öljyjälkiä, käryävä haju, pinta laskee.','Venttiilikoppa, suodatinkotelo, alipainepumpun tiiviste, turbon liitokset.','Seuraa pintaa usein.'],
+['Turbo ja ahtoputket','Viheltely, sininen savu, tehot katoavat.','Putkien liitokset, ahtopaine ja hukkaportti ennen turbon vaihtoa.','Korjaa pian.']];
+// [kohde, arvo]
+const FLUIDS=[['Moottoriöljy, määrä suodattimineen','n. 4,25 l'],['Öljyn laatu','BMW Longlife-01, esim. 5W-30'],['Jäähdytysneste, koko järjestelmä','n. 7 l (lähteet 6,9–7,2 l)'],['Jäähdytysnesteen tyyppi','BMW-hyväksytty, yleensä 1:1 veden kanssa'],['Jarruneste','DOT 4 LV, tarkista korkista']];
+const TORQ=[['Pyöränpultit','140 Nm'],['Sytytystulpat','23 Nm'],['Öljynsuodattimen kansi','25 Nm'],['Öljyn tyhjennystulppa','25 Nm'],['Venttiilikoppa','10 Nm'],['Etusatulan liukutapit','30 Nm'],['Etusatulan kannake','110 Nm'],['Jarrulevyn ruuvi','16 Nm']];
+const table=(title,rows)=>h('div',{className:'card part'},h('h3',null,title),h('table',null,h('tbody',null,rows.map(([a,b])=>h('tr',{key:a},h('td',null,a),h('td',{className:'mono'},b))))));
+// työtila: [työkalut, momentit] samassa järjestyksessä kuin GUIDES
+const INFO=[['27 mm hylsy, momenttiavain, öljyastia','Kansi ja tyhjennystulppa n. 25 Nm'],['14 mm tulppahylsy, jatkovarsi, momenttiavain','Tulpat n. 23 Nm'],['E-Torx- ja Torx-sarja, momenttiavain','Koppa n. 10 Nm'],['Torx/E-Torx, öljyastia, momenttiavain','ISTA:sta'],['Torx-sarja, klemmaripihdit, alipainetäyttölaite','ISTA:sta'],['Torx/E-Torx, nivelet ja jatkot, momenttiavain','ISTA:sta'],['Ajoituslukitustyökalut, momenttiavain','ISTA:sta'],['Torx-sarja, avoin putkiavain, momenttiavain','ISTA:sta'],['Torx/E-Torx, hihnankiristimen työkalu','ISTA:sta'],['Pieni Torx-sarja','Kevyt kiristys, ISTA:sta'],['Ruuvitaltta, klemmarityökalu','Pikaliitin, ei momenttia'],['17 mm, 6 ja 7 mm kuusiokolo, männän painin','Tapit n. 30, kannake n. 110, levyn ruuvi n. 16, pyörä n. 140 Nm'],['Ilmauslaite, ilmausavain, 17 mm hylsy','Pyörä n. 140 Nm, ilmausruuvit ISTA:sta'],['17 mm hylsy, tunkki, pukit, momenttiavain','Pyörä n. 140 Nm'],['Torx-sarja, klipsityökalu','ISTA:sta'],['Torx-sarja, klipsityökalu, diagnostiikka','ISTA:sta'],['Torx-sarja','Kevyt kiristys'],['Klipsityökalu, Torx-sarja','Kevyt kiristys'],['Torx-sarja, klipsityökalu, diagnostiikka','ISTA:sta']];
+const canSpeak=()=>'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function speak(text,onFail){if(!canSpeak())return;speechSynthesis.cancel();if(!text)return;
+ const u=new SpeechSynthesisUtterance(text.replace(/(^|[ (])n\. /g,'$1noin ').replace(/Nm/g,'newtonmetriä').replace(/ISTA:sta/g,'ista-ohjeesta'));u.lang='fi-FI';u.rate=.95;
+ const fi=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('fi'));if(fi)u.voice=fi;
+ u.onerror=e=>{if(onFail&&e.error!=='interrupted'&&e.error!=='canceled')onFail();};speechSynthesis.speak(u);}
+// osat ja tarvikkeet samassa järjestyksessä kuin GUIDES (erotin |)
+const PRE=['Moottoriöljy|Suodatin ja O-rengas|Tulpan tiiviste','4 sytytystulppaa|Tarvittaessa puolat','Koppatiiviste ja tulppakaivojen tiivisteet','Kotelon tiivisteet|Öljy ja jäähdytysneste','Pumppu tai termostaatti|Tiivisteet|Jäähdytysneste','Turbo|Tiivisteet, mutterit ja öljylinjat|Öljy, suodatin ja jäähdytysneste','Kiristin ja tiivisterengas|Kertakäyttöpultit ISTA:n mukaan','Pumppu, tiivisteet ja putki|Sammutin','Laturi|Apulaitehihna','Anturi ja O-rengas','Putki tai O-renkaat','Palat ja levyt|Kulumisanturi|Jarrupuhdistin','Uusi jarruneste|Letku ja keräysastia','Vararengas tai uusi pyörä','Varaklipsejä|Teippi','Oikea valoyksikkö','Uusi ilmansuodatin','Uusi raitisilmasuodatin','Oikeantyyppinen akku'];
+// [merkki, väri, nimi, voiko ajaa, tarkista ensin]
+const LIGHTS=[
+['ÖLJY','#d9342b','Öljynpaine','ÄLÄ AJA. Pysähdy turvallisesti ja sammuta moottori heti.','Öljyn pinta ja vuodot. Jos pinta on kunnossa, hinauta auto.'],
+['LÄMPÖ','#d9342b','Jäähdytysnesteen lämpötila','ÄLÄ AJA. Pysähdy ja anna jäähtyä. Älä avaa korkkia kuumana.','Nestepinta kylmänä, vuodot, tuuletin ja vesipumppu.'],
+['JARRU','#d9342b','Jarrujärjestelmä','ÄLÄ AJA, jos valo palaa käsijarru vapautettuna tai poljin tuntuu erilaiselta.','Käsijarru, jarrunesteen pinta, vuodot.'],
+['AKKU','#d9342b','Lataus','Pysähdy turvalliseen paikkaan. Sammutettu auto ei välttämättä käynnisty uudelleen.','Apulaitehihna (jos poikki tai vaurio, sammuta heti), laturi, akun navat.'],
+['TYYNY','#d9342b','Turvatyynyt','Auto liikkuu, mutta tyynyt eivät ehkä toimi. Huoltoon pian.','Lue vikakoodi. Älä mittaa tai irrota tyynyjen liittimiä itse.'],
+['MOOTTORI','#e6a019','Moottorin vikavalo','Palaa tasaisesti: aja varoen huoltoon. Vilkkuu: kevennä kaasua ja pysähdy pian.','Vikakoodit, tulpat ja puolat, ahtoputket.'],
+['JARRUPALAT','#e6a019','Palojen kuluminen','Tarkista ja vaihda pian.','Palojen ja levyjen paksuus, kulumisanturi.'],
+['ABS / DSC','#e6a019','Lukkiutumaton jarru tai ajonvakautus','Aja erittäin varoen huoltoon, avustimet voivat puuttua.','Vikakoodit, pyöräntunnistimet. Jos myös punainen jarruvalo palaa, älä aja.'],
+['RENGAS','#e6a019','Rengaspaine','Hidasta ja tarkista heti.','Vauriot ja paineet kylminä; nollaa valvonta säädön jälkeen.'],
+['OHJAUS','#e6a019','Ohjaustehostin','Ohjaus voi muuttua raskaaksi. Jos niin käy tai valo on punainen, pysähdy.','Akun jännite ja vikakoodit.']];
+const CAR=[['vin','VIN-numero','Rekisteriote'],['reg','Rekisterinumero',''],['year','Vuosimalli','Rekisteriote'],['km','Kilometrilukema','km'],['oil','Käytetty öljy','Merkki ja laatu'],['tyres','Rengaskoot','Rekisteriote tai renkaan kylki'],['press','Rengaspaineet (etu / taka)','Kuljettajan ovenpielen tarra'],['batt','Akku','Ah, A ja tyyppi akun tarrasta'],['insp','Katsastettava viimeistään','päivämäärä'],['notes','Muistiinpanot','Sulakkeet, lukkopultin avaimen paikka…']];
+function Gallery({shots,close,openInfo,start}){
+ const[g,setG]=useState(0);
+ const[find,setFind]=useState(''),[work,setWork]=useState(null),[voice,setVoice]=useState(false),[noVoice,setNoVoice]=useState(false),[mic,setMic]=useState(false),[micMsg,setMicMsg]=useState(''),cmd=useRef();
+ useEffect(()=>{const el=document.querySelector('.work');if(el)el.scrollTop=0;},[work]);
+ const preItems=[...INFO[g][0].split(', ').map(x=>'Työkalu: '+x),...PRE[g].split('|').map(x=>'Osa: '+x),'Työohje ja momentit tarkistettu ISTA:sta','Suojalasit ja hyvä valo'];
+ cmd.current=t=>{if(work===null)return;
+  if(/lopeta|poistu/.test(t))setWork(null);else if(/edellinen|takaisin/.test(t))setWork(Math.max(-1,work-1));else if(/toista|lue/.test(t))say();
+  else if(/seuraava|tehty|aloita/.test(t)){if(work<0){setWork(0);return;}const k='done:'+GUIDES[g][0],done=db[k]||[];save({...db,[k]:done.includes(work)?done:[...done,work]});setWork(work===GUIDES[g][2].split('|').length-1?null:work+1);}};
+ useEffect(()=>{if(!mic||work===null)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let on=true,r;
+  const fail=()=>{on=false;setMic(false);setMicMsg('Mikrofoni ei toimi tässä näkymässä. Avaa sovellus Chromessa ja salli mikrofoni.');};
+  try{r=new SR();r.lang='fi-FI';r.continuous=true;
+   r.onresult=e=>{if(window.speechSynthesis&&speechSynthesis.speaking)return;cmd.current(e.results[e.results.length-1][0].transcript.toLowerCase());};
+   r.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error))fail();};
+   r.onend=()=>{if(on)setTimeout(()=>{if(on)try{r.start();}catch(e){}},400);};r.start();}catch(e){fail();}
+  return()=>{on=false;try{r&&r.abort();}catch(e){}};},[mic,work===null]);
+ const micUI=h(React.Fragment,null,h('button',{className:'big'+(mic?' on':''),'aria-pressed':mic,onClick:()=>{setMicMsg('');setMic(!mic);}},'🎤 Ääniohjaus: '+(mic?'Päällä':'Pois')),
+  mic&&h('p',{className:'sub'},'Sano: seuraava, edellinen, toista tai lopeta.'),micMsg&&h('p',{className:'warn',role:'alert'},micMsg));
+ const say=()=>{if(work!==null)speak(work<0?'Ennen kuin aloitat. '+preItems.join('. '):'Vaihe '+(work+1)+'. '+GUIDES[g][2].split('|')[work],()=>setNoVoice(true));};
+ useEffect(()=>{if(voice)say();return()=>speak('');},[work,voice]);
+ useEffect(()=>{if(work===null)return;let lock,off=false;navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{if(off)l.release();else lock=l;},()=>{});return()=>{off=true;lock&&lock.release();};},[work===null]);
+ const[tab,setTab]=useState(start),[db,setDb]=useState(load),[show,setShow]=useState(true),[big,setBig]=useState(null),[edit,setEdit]=useState(false),[part,setPart]=useState('valve'),[pop,setPop]=useState(null),[msg,setMsg]=useState('');
+ const save=n=>{setDb(n);try{localStorage.setItem('f20gal',JSON.stringify(n));setMsg('');}catch(e){setMsg('Tallennus selaimeen ei onnistunut. Muutos säilyy vain, kunnes suljet gallerian.');}};
+ const key=v=>db[v.id+':img']?v.id+':own':v.id;
+ const marks=v=>Object.entries(Object.assign({},db[v.id+':img']?{}:v.pts,db[key(v)])).map(([partId,[xPercent,yPercent]])=>({id:v.id+'-'+partId,partId,labelFi:P[partId][0],xPercent,yPercent,note:NOTE[partId]||''}));
+ const upload=(v,e)=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);const n={...db,[v.isPart?v.id:v.id+':img']:c.toDataURL('image/jpeg',.8)};delete n[v.id+':own'];if(v.isNew){n.extra=[...(db.extra||[]),v.id];setBig(v.id);setEdit(true);}save(n);};
+  im.onerror=()=>setMsg('Kuvaa ei voitu avata. Kokeile JPG- tai PNG-tiedostoa.');im.src=url;};
+ const place=(v,e)=>{const r=e.currentTarget.getBoundingClientRect(),k=key(v);save({...db,[k]:{...db[k],[part]:[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]}});};
+ const shot=(v,isBig)=>h('div',{className:'shot',onClick:e=>{if(!isBig){setBig(v.id);setPop(null);}else if(edit)place(v,e);}},
+  h('img',{src:db[v.id+':img']||v.src,alt:'N13-moottori, '+v.title}),
+  (show||(isBig&&edit))&&marks(v).map(m=>h('button',{key:m.id,className:'dot'+((isBig&&edit?part:pop&&pop.partId)===m.partId?' on':''),style:{left:m.xPercent+'%',top:m.yPercent+'%'},'aria-label':m.labelFi,
+   onMouseEnter:()=>!edit&&setPop(m),onClick:e=>{e.stopPropagation();if(isBig&&edit)setPart(m.partId);else setPop(m);}},EP.indexOf(m.partId)+1)));
+ const up=v=>[h('label',{key:'u'},'Lataa oma kuva',h('input',{type:'file',accept:'image/*',hidden:true,onChange:e=>upload(v,e)})),db[v.id+':img']&&h('button',{key:'d',onClick:()=>{const n={...db};delete n[v.id+':img'];delete n[v.id+':own'];if(v.own){n.extra=db.extra.filter(x=>x!==v.id);setBig(null);setEdit(false);}save(n);}},v.own?'Poista kuva':'Palauta mallikuva'),
+  db[v.id+':img']&&h('button',{key:'e',onClick:()=>{setBig(v.id);setEdit(true);setPop(null);}},'+ Lisää pisteitä')];
+ const toggle=h('button',{className:show?'on':'',onClick:()=>{setShow(!show);setPop(null);}},'Näytä merkinnät: '+(show?'Päällä':'Pois'));
+ const views=[...shots,...(db.extra||[]).map((id,i)=>({id,title:'Oma kuva '+(i+1),pts:{},own:true}))],v=views.find(x=>x.id===big),
+ newPhoto=h('label',null,'+ Lisää uusi oma kuva',h('input',{type:'file',accept:'image/*',hidden:true,onChange:e=>upload({id:'x'+Date.now(),isNew:true},e)})),q=encodeURIComponent('BMW F20 120i N13 engine bay');
+ return h('div',{className:'gal'},
+  h('div',{className:'bar'},h('h2',null,['Galleria','Galleria','Galleria','Galleria','Työohjeet','Tyyppiviat','Nesteet ja momentit','Haku','Merkkivalot ja vikatilanteet','Auton tiedot'][tab]),['Moottorikuvat','Osakuvasto','Työkalut','Sähkö','Työohjeet','Tyyppiviat','Nesteet ja momentit'].slice(0,tab<4?4:0).map((t,i)=>h('button',{key:t,className:tab===i?'on':'',onClick:()=>{setTab(i);setPop(null);}},t)),tab===0&&toggle,h('button',{onClick:close},'← 3D-auto')),
+  tab===0&&h('div',{className:'acts'},[['Google-kuvat','https://www.google.com/search?tbm=isch&q='],['Bing-kuvat','https://www.bing.com/images/search?q='],['YouTube','https://www.youtube.com/results?search_query=']].map(([t,u])=>h('a',{key:t,href:u+q,target:'_blank',rel:'noopener'},t))),
+  tab===0&&h('p',{className:'sub'},'Oletuskuvat ovat tyylitellystä 3D-mallista. Omaan valokuvaan pisteet pitää kohdistaa: avaa kuva ja valitse Muokkaa pisteitä.'),msg&&h('p',{className:'warn'},msg),
+  tab===0&&h('div',{className:'acts'},newPhoto),
+  tab===0&&h('div',{className:'grid'},views.map(s=>h('div',{className:'card',key:s.id},h('h3',null,s.title),shot(s),h('div',{className:'acts'},h('button',{onClick:()=>setBig(s.id)},'Suurenna'),up(s))))),
+  tab===1&&h('div',{className:'grid'},EP.map(id=>{const d=P[id],part=F20.PARTS[id],own=db['part:'+id];return h('div',{className:'card part',key:id},h('h3',null,d[0]),
+   h('img',{src:own||shots.parts[id],alt:d[0]}),h('p',{className:'sub'},own?'Oma kuvasi':'Tyylitelty 3D-mallikuva, ei valokuva'),
+   h('p',null,part.does),h('p',{className:'mono'},'Työkalut: '+d[5]),h('p',{className:'mono'},'Pultit: '+d[3]),h('p',{className:'mono'},'Osat: '+d[4]),
+   h('p',null,h('b',null,'Helpoin reitti ('+ACC[id][0].toLowerCase()+'): '),ACC[id][1]),h('p',{className:'warn'},'Suuntaa-antava: tarkista ISTA:sta.'),
+   h('div',{className:'acts'},h('button',{onClick:()=>openInfo(id)},'Näytä 3D-mallissa'),h('a',{href:'https://www.google.com/search?tbm=isch&q='+encodeURIComponent('BMW N13 '+part.query),target:'_blank',rel:'noopener'},'Oikeat valokuvat'),
+    h('label',null,'Lataa oma kuva',h('input',{type:'file',accept:'image/*',hidden:true,onChange:e=>upload({id:'part:'+id,isPart:true},e)}))));})),
+  tab===2&&h('div',{className:'grid'},TOOLS.map(([id,name,use,g])=>{const own=db['tool:'+id];return h('div',{className:'card part',key:id},h('h3',null,name),
+   h('img',{src:own||toolSrc(g),alt:name}),h('p',null,use),h('p',{className:'sub'},own?'Oma kuvasi':'Piirroskuva'),
+   h('div',{className:'acts'},h('a',{href:'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(name+' työkalu'),target:'_blank',rel:'noopener'},'Oikeat valokuvat'),
+    h('label',null,'Lataa oma kuva',h('input',{type:'file',accept:'image/*',hidden:true,onChange:e=>upload({id:'tool:'+id,isPart:true},e)}))));})),
+  tab===3&&h('div',{className:'grid'},[...ELEC.map(([t,x])=>h('div',{className:'card part',key:t},h('h3',null,t),h('p',null,x))),...DIAG.map(([t,n])=>h('div',{className:'card part',key:t},h('h3',null,t+', periaatekaavio'),h('img',{src:diagSrc(n),alt:t+': '+n.map(x=>x[0]).join(', ')})))]),
+  tab===4&&h('div',{className:'guide'},
+   h('select',{value:g,'aria-label':'Valitse työohje',onChange:e=>setG(+e.target.value)},GUIDES.map((x,i)=>h('option',{key:i,value:i},x[0]))),
+   h('h3',null,GUIDES[g][0]),h('p',{className:'sub'},'Vaikeus: '+GUIDES[g][1]),h('button',{className:'big on',onClick:()=>{const done=db['done:'+GUIDES[g][0]]||[],n=GUIDES[g][2].split('|').findIndex((_,i)=>!done.includes(i));setWork(done.length?Math.max(0,n):-1);}},'▶ Aloita työtila'),
+   h('p',{className:'warn'},'Yleisluonteinen runko, ei tehdasohje. Tarkista vaiheet, momentit ja kertakäyttöosat ISTA:sta VIN-numerolla.'),
+   GUIDES[g][2].split('|').map((t,i)=>{const k='done:'+GUIDES[g][0],done=db[k]||[];return h('label',{key:g+'-'+i,className:'step'},h('input',{type:'checkbox',checked:done.includes(i),onChange:()=>save({...db,[k]:done.includes(i)?done.filter(n=>n!==i):[...done,i]})}),h('span',null,(i+1)+'. '+t));}),
+   h('div',{className:'acts'},h('button',{onClick:()=>{const n={...db};delete n['done:'+GUIDES[g][0]];save(n);}},'Tyhjennä rastit'))),
+  tab===5&&h('div',{className:'grid'},FAULTS.map(([t,a,b,c])=>h('div',{className:'card part',key:t},h('h3',null,t),h('p',null,h('b',null,'Oireet: '),a),h('p',null,h('b',null,'Tarkista ensin: '),b),h('p',{className:'warn'},c))),h('p',{className:'sub'},'Yleisiä tarkistuskohteita, ei diagnoosi. Kysy BMW-huollosta VIN-numerolla myös avoimet takaisinkutsut.')),
+  tab===6&&h('div',{className:'grid'},table('Nesteet',FLUIDS),table('Kiristysmomentit',TORQ),h('p',{className:'warn'},'Suuntaa-antavia. Varmista jokainen arvo ISTA:sta VIN-numerolla ennen työtä. Lisää öljy vähitellen ja seuraa pintaa.')),
+  tab===7&&(()=>{const words=find.toLowerCase().split(/\s+/).filter(Boolean).map(w=>w.length>4?w.slice(0,4):w);
+   const items=[...Object.keys(P).map(id=>['Osa',P[id][0],[P[id][0],F20.PARTS[id].does,F20.PARTS[id].query].join(' '),()=>openInfo(id)]),
+    ...GUIDES.map((x,i)=>['Työohje',x[0],x[0]+' '+x[2],()=>{setG(i);setTab(4);}]),
+    ...FAULTS.map(x=>['Vika',x[0],x.join(' '),()=>setTab(5)]),
+    ...LIGHTS.map(x=>['Merkkivalo',x[2],[x[0],x[2],x[3],x[4],'valo'].join(' '),()=>setTab(8)]),
+    ...[...FLUIDS,...TORQ].map(([a,b])=>['Arvo',a+': '+b,a+' '+b+' momentti neste',()=>setTab(6)])];
+   const hits=words.length?items.filter(x=>words.every(w=>x[2].toLowerCase().includes(w))).sort((a,b)=>words.filter(w=>b[1].toLowerCase().includes(w)).length-words.filter(w=>a[1].toLowerCase().includes(w)).length):[];
+   return h('div',{className:'guide'},h('input',{type:'search',value:find,placeholder:'Esim. nykii, jarrut, öljy, turbo','aria-label':'Haku',onChange:e=>setFind(e.target.value)}),
+    h('p',{className:'sub',role:'status'},words.length?hits.length+' osumaa':'Kirjoita oire, osa tai työ.'),
+    hits.map(x=>h('button',{key:x[0]+x[1],className:'hit',onClick:x[3]},h('small',null,x[0]),x[1])));})(),
+  work===-1&&(()=>{const k='pre:'+GUIDES[g][0],got=db[k]||[];
+   return h('div',{className:'lb work',role:'dialog','aria-label':'Ennen kuin aloitat'},h('button',{onClick:()=>setWork(null)},'✕ Poistu työtilasta'),
+    h('h3',null,'Ennen kuin aloitat: '+GUIDES[g][0]),h('p',{className:'sub'},got.length+' / '+preItems.length+' valmiina'),
+    preItems.map((x,i)=>h('label',{key:x,className:'step'},h('input',{type:'checkbox',checked:got.includes(i),onChange:()=>save({...db,[k]:got.includes(i)?got.filter(n=>n!==i):[...got,i]})}),h('span',null,x))),
+    h('button',{className:'big on',onClick:()=>setWork(0)},got.length<preItems.length?'Aloita silti →':'Kaikki valmiina, aloita →'),
+    h('button',{className:'big',onClick:()=>{if(canSpeak())say();else setNoVoice(true);}},'🔊 Lue lista'),micUI);})(),
+  work!==null&&work>=0&&(()=>{const name=GUIDES[g][0],steps=GUIDES[g][2].split('|'),k='done:'+name,done=db[k]||[],last=work===steps.length-1;
+   return h('div',{className:'lb work',role:'dialog','aria-label':'Työtila'},h('button',{onClick:()=>setWork(null)},'✕ Poistu työtilasta'),
+    h('h3',null,name),h('p',{className:'sub'},'Vaihe '+(work+1)+' / '+steps.length+(done.includes(work)?' ✓ tehty':'')),h('progress',{max:steps.length,value:done.length}),
+    h('p',{className:'stepbig'},steps[work]),
+    h('button',{className:'big'+(voice?' on':''),'aria-pressed':voice,onClick:()=>{if(!canSpeak()){setNoVoice(true);return;}setNoVoice(false);setVoice(!voice);}},'🔊 Ääneen luku: '+(voice?'Päällä':'Pois')),
+    voice&&h('button',{className:'big',onClick:say},'↻ Lue uudelleen'),micUI,
+    noVoice&&h('p',{className:'warn',role:'alert'},'Ääneen luku ei toiminut tässä selaimessa. Kokeile avata sovellus Chromessa ja tarkista, että puhelimessa on suomenkielinen puhesynteesi.'),
+    h('p',{className:'mono'},'Työkalut: '+INFO[g][0]),h('p',{className:'mono'},'Momentit: '+INFO[g][1]),h('p',{className:'warn'},'Suuntaa-antava: tarkista ISTA:sta.'),
+    h('button',{className:'big on',onClick:()=>{save({...db,[k]:done.includes(work)?done:[...done,work]});setWork(last?null:work+1);}},last?'Valmis, lopeta':'Tehty, seuraava →'),
+    h('button',{className:'big',onClick:()=>setWork(work-1)},'← Edellinen'));})(),
+  tab===8&&h('div',{className:'grid'},LIGHTS.map(([badge,color,name,drive,check])=>h('div',{className:'card part light',key:name,style:{borderLeftColor:color}},h('span',{className:'badge',style:{background:color}},badge),h('h3',null,name),h('p',null,h('b',null,drive)),h('p',null,'Tarkista ensin: '+check))),
+   h('p',{className:'warn'},'Yleisohje. Merkit ovat tekstilappuja, eivät kojelaudan symboleja. Auton oma näyttöviesti ja käyttöohjekirja ratkaisevat. Epäselvässä tilanteessa pysähdy ja soita apua (hätänumero 112 vaaratilanteessa).')),
+  tab===9&&h('div',{className:'guide'},h('p',{className:'sub'},'Tiedot tallentuvat vain tähän selaimeen. Kopioi ne talteen muutosten jälkeen.'),
+   CAR.map(([k,label,hint])=>h('label',{key:k,className:'field'},label,h(k==='notes'?'textarea':'input',{value:(db.car||{})[k]||'',placeholder:hint,rows:k==='notes'?4:undefined,onChange:e=>save({...db,car:{...db.car,[k]:e.target.value}})}))),
+   h('button',{className:'big',onClick:()=>{const text=CAR.map(([k,l])=>l+': '+((db.car||{})[k]||'-')).join('\n'),no=()=>setMsg('Kopiointi ei onnistunut. Ota kuvakaappaus.');navigator.clipboard?navigator.clipboard.writeText(text).then(()=>setMsg('Tiedot kopioitu'),no):no();}},'Kopioi tiedot'),msg&&h('p',{role:'status'},msg)),
+  v&&h('div',{className:'lb'+(edit?' edit':'')},
+   h('div',{className:'acts'},toggle,h('button',{className:edit?'on':'',onClick:()=>{setEdit(!edit);setPop(null);}},'Muokkaa pisteitä'),up(v),h('button',{onClick:()=>{setBig(null);setEdit(false);setPop(null);}},'Takaisin')),
+   edit&&h('div',{className:'acts'},EP.map((id,i)=>h('button',{key:id,className:part===id?'on':'',onClick:()=>setPart(id)},(i+1)+'. '+P[id][0])),h('button',{onClick:()=>{const n={...db};delete n[key(v)];save(n);}},v.own||db[v.id+':img']?'Poista kaikki pisteet':'Palauta oletuspisteet'),h('button',{onClick:()=>{const k=key(v),pts={...db[k]};delete pts[part];save({...db,[k]:pts});}},'Poista valittu piste')),
+   edit&&h('p',{className:'sub'},'Valitse osa ja napauta sen oikeaa kohtaa kuvassa.'),msg&&h('p',{className:'warn'},msg),shot(v,true)),
+  pop&&!edit&&h('div',{className:'glass pop',role:'dialog'},h('strong',null,pop.labelFi),h('p',null,F20.PARTS[pop.partId].does),h('p',{className:'sub'},P[pop.partId][2]+' '+pop.note),h('p',{className:'mono'},'Pultit: '+P[pop.partId][3]),h('p',{className:'mono'},'Työkalut: '+P[pop.partId][5]),h('p',{className:'warn'},'Tarkista ISTA:sta.'),
+   h('button',{onClick:()=>openInfo(pop.partId)},'Näytä moottorissa ja avaa tiedot'),' ',h('button',{onClick:()=>setPop(null)},'Sulje selite')));
+}
+function App(){
+const[shots,setShots]=useState(null),[gal,setGal]=useState(false),[menu,setMenu]=useState(false);
+const[sel,setSel]=useState(null),[mode,setMode]=useState(0),[hover,setHov]=useState(null);
+const box=useRef(),tag=useRef(),api=useRef({}),state=useRef({});state.current={sel,mode,hover};
+useEffect(()=>build(box.current,tag,state,setSel,setHov,api),[]);
+const call=n=>api.current[n]&&api.current[n](sel);
+const choose=id=>{setSel(id);if(P[id][1]){if(!mode)setMode(1);call('engine');}else call('reset');};
+const btn=(t,on,fn,key)=>h('button',{key:key||t,className:on?'on':'','aria-pressed':on,onClick:fn},t);
+const d=sel&&P[sel];
+return h('div',{className:'app'},
+ h('div',{className:'view',ref:box}),
+ h('div',{className:'tag',ref:tag},h('i'),h('span',null,d?d[0]:'')),
+ h('header',{className:'glass'},h('h1',null,'BMW 120i F20',h('small',null,'N13B16')),
+  h('div',{className:'row'},['Suljettu','Auki','Röntgen'].map((t,i)=>btn(t,mode===i,()=>{setMode(i);if(i)call('engine');})),btn('⟲ Kamera',false,()=>call('reset')),btn(menu?'✕ Sulje':'☰ Valikko',menu,()=>setMenu(!menu),'menu')),h('div',{className:'menu'+(menu?' open':'')},[['Työohjeet',4],['Tyyppiviat',5],['Nesteet ja momentit',6],['Galleria',0],['🔍 Haku',7],['Merkkivalot',8],['Auton tiedot',9]].map(([t,i])=>btn(t,false,()=>{setShots(shots||call('snap')||Object.assign([],{parts:{}}));setGal(i+1);setMenu(false);})))),
+ d&&h(F20.PartGalleryDrawer,{key:sel,id:sel,part:F20.PARTS[sel],service:d.slice(3),onClose:()=>setSel(null),onHighlight:()=>{if(d[1]&&!mode)setMode(1);call('focus');}}),
+ h('div',{id:'tt',className:'tt'}),
+ gal&&h(Gallery,{key:gal,start:gal-1,shots,close:()=>setGal(false),openInfo:id=>{setGal(false);setSel(id);if(P[id][1]&&!mode)setMode(1);api.current.focus&&api.current.focus(id);}}),
+ h('nav',{className:'glass'},h('select',{value:sel||'','aria-label':'Valitse osa',onChange:e=>e.target.value&&choose(e.target.value)},h('option',{value:''},'Valitse osa…'),Object.keys(P).map(id=>h('option',{key:id,value:id},P[id][0]))),h('div',{className:'row'},Object.keys(P).map(id=>btn(P[id][0],sel===id||(!sel&&hover===id),()=>choose(id),id)))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+<script>
+(()=>{let row=null,x=0,left=0,moved=false,sx=0,sy=0,pic=null;
+// hiirellä raahaus ja rullalla vieritys vaakariveille
+addEventListener('pointerdown',e=>{moved=false;if(e.pointerType!=='mouse')return;row=e.target.closest('.row');if(row){x=e.clientX;left=row.scrollLeft;}});
+addEventListener('pointermove',e=>{if(!row)return;const d=e.clientX-x;if(Math.abs(d)>5)moved=true;if(moved)row.scrollLeft=left-d;});
+addEventListener('pointerup',()=>row=null);
+addEventListener('click',e=>{if(moved&&e.target.closest('.row')){e.stopPropagation();e.preventDefault();}moved=false;},true);
+addEventListener('wheel',e=>{const r=e.target.closest('.row');if(r&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
+// pyyhkäisy kuvakarusellissa
+addEventListener('touchstart',e=>{pic=e.touches.length===1&&e.target.closest('.drawer img:not(.zoom),.drawer .ph');if(pic){sx=e.touches[0].clientX;sy=e.touches[0].clientY;}},{passive:true});
+addEventListener('touchend',e=>{if(!pic)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){const scope=pic.closest('.lb')||pic.closest('section'),b=scope&&scope.querySelector(dx<0?'[aria-label="Seuraava"]':'[aria-label="Edellinen"]');if(b)b.click();}pic=null;},{passive:true});
+})();
+</script>
+<script>
+// ylös/alas-napit: vieritys toimii myös ilman pyyhkäisyä
+(()=>{const j=document.createElement('div');j.className='jump';
+const target=()=>document.querySelector('.drawer .lb')||document.querySelector('.lb')||document.querySelector('.gal')||document.querySelector('aside');
+for(const[t,d,l]of[['▲',-1,'Vieritä ylös'],['▼',1,'Vieritä alas']]){const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',l);b.onclick=()=>{const el=target();if(el)el.scrollTop+=d*el.clientHeight*.7;};j.appendChild(b);}
+document.body.appendChild(j);
+new MutationObserver(()=>{j.style.display=target()?'flex':'none';}).observe(document.getElementById('root'),{childList:true,subtree:true});
+})();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
